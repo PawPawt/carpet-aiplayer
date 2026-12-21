@@ -22,6 +22,7 @@ abstract class WorkspaceMixin implements ChatModels.Host {
         return true;
     }
     @Shadow @Final private UiRoot overlayUi;
+    public UiRoot aiplayer$prompts(){return overlayUi;}
     @Shadow private PopupMenu contextMenu;
     @Shadow private String room;
     @Shadow private int railX, panelW;

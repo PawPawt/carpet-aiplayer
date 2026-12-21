@@ -49,7 +49,11 @@ public final class PlayerPreferences {
     }
     private void source(String route){
         if(route.equals(AiModels.route)){pending="";return;}
-        if(!route.equals("local")&&!confirmed(route))return;
+        if(!route.equals("local")){
+            pending="";
+            ModelConfirmation.change(route,()->switchTo(route,AiModels.selected()));
+            return;
+        }
         pending="";
         if(route.equals("local")&&!AiModels.selected().installed()){
             var ready=AiModels.all.stream().filter(AiModels.Model::installed).findFirst();
@@ -60,7 +64,7 @@ public final class PlayerPreferences {
     private void model(AiModels.Model m){
         if(AiModels.downloading==m){AiModels.pause();return;}
         if(m.installed()){pending="";switchTo("local",m);}
-        else if(AiModels.downloading==null&&confirmed(m.id()))AiModels.download(m);
+        else if(AiModels.downloading==null){pending="";ModelConfirmation.download(m);}
     }
     private void note(String text){
         if(text!=null&&!text.isBlank())y+=PageKit.paragraph(f,x+2,y,w-4,text,f.pal().text2())+6;
@@ -82,21 +86,19 @@ public final class PlayerPreferences {
             for(int i=0;i<installed.length;i++)installed[i]=AiModels.all.get(i).installed();
             status=LocalModel.status();refresh=now+500_000_000L;
         }
-        note("所有伙伴共用  ·  "+current());
+        note("当前使用  "+current()+"  ·  所有伙伴共用");
         begin();
         if(w>=245){
             y+=PageKit.segmentRow(f,"aip:source",x,y,w,"模型来源",List.of("本地 Qwen","原版接口","Codex"),null,
                 ROUTES.indexOf(AiModels.route),RowPlace.ONLY,null,i->source(ROUTES.get(i)));
         }else for(int i=0;i<ROUTES.size();i++){
             var route=ROUTES.get(i);
-            boolean confirm=pending.equals(route);
-            String name=confirm?"再次点击确认 · "+label(route):label(route);
+            String name=label(route);
             y+=PageKit.radioRow(f,"aip:route:"+route,x,y,w,name,null,AiModels.route.equals(route),
                 RowPlace.of(i,ROUTES.size()),()->source(route));
         }
         end();
-        if(ROUTES.contains(pending))note("可能向联网服务发送对话和游戏状态并产生费用。再点一次确认切换到"+label(pending)+"。");
-        else if(AiModels.route.equals("numen"))note("使用伙伴资料中绑定的模型。请在「接口配置」里管理模型。");
+        if(AiModels.route.equals("numen"))note("使用伙伴资料中绑定的模型。请在「接口配置」里管理模型。");
         else if(AiModels.route.equals("codex")){
             note(Codex.mode()+" · 对话和游戏状态可能发送到云端并消耗额度。");
             if(class_310.method_1551().field_1724!=null){
@@ -124,7 +126,7 @@ public final class PlayerPreferences {
             boolean active=AiModels.downloading==m;
             String action=active?"暂停 "+AiModels.percent+"%":installed[i]?
                 (AiModels.route.equals("local")&&m==AiModels.selected()?"使用中":"使用"):
-                pending.equals(m.id())?"确认下载":AiModels.downloading!=null?"等待":"下载";
+                AiModels.downloading!=null?"等待":"下载";
             row("model"+i,null,"Qwen2.5  "+m.params(),m.size()+" · "+m.quant()+" · 建议显存 "+m.gpu(),action,
                 RowPlace.of(i,installed.length),()->model(m));
         }

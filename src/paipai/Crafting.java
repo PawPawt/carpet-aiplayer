@@ -348,12 +348,15 @@ final class Crafting {
             required.forEach((k,v)->net.merge(k,v,Integer::sum));
             peak.forEach((k,v)->net.merge(k,v,Math::max));
             for(var key:net.keySet())net.computeIfPresent(key,(k,v)->v-available.getOrDefault(k,0));
+            var reservedStock=new LinkedHashMap<>(available);
             for(var b:stock.entrySet())for(var slot:b.getValue().entrySet()){
                 int n=Math.min(slot.getValue(),net.getOrDefault(slot.getKey(),0));if(n<=0)continue;
+                int goal=reservedStock.merge(slot.getKey(),n,Integer::sum);
                 if(b.getKey()<0){
-                    code.append("do local id='").append(slot.getKey()).append("' local before=m.count(id) local got=false\n")
-                        .append("for _,e in ipairs(m.entities('item',{radius=20})) do if e.item==id then m.walk(e) m.wait(0.25) if m.count(id)>before then got=true break end end end\n")
-                        .append("assert(got,'missing pickup '..id) end\n");
+                    // Nearby stacks can merge or be collected during an earlier walk.
+                    code.append("do local id='").append(slot.getKey()).append("' local goal=").append(goal).append("\n")
+                        .append("for attempt=1,3 do if m.count(id)>=goal then break end for _,e in ipairs(m.entities('item',{radius=20})) do if e.item==id and m.count(id)<goal then pcall(m.walk,e) m.wait(0.45) end end end\n")
+                        .append("assert(m.count(id)>=goal,'missing pickup '..id) end\n");
                 }else code.append("m.take(").append(boxes.get(b.getKey())).append(",'").append(slot.getKey()).append("',").append(n).append(")\n");
                 net.merge(slot.getKey(),-n,Integer::sum);
             }

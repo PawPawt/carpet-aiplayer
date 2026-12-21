@@ -61,9 +61,9 @@ final class DeliveryPlan {
         String query="",receipt="",previous=""; int attempts=0;
         for(int i=req.messages().size()-1;i>=0;i--){
             var msg=req.messages().get(i);
-            if(msg instanceof Msg.User u&&u.content().strip().startsWith("<query ")){
+            if(msg instanceof Msg.User u&&!LocalTasks.query(u.content()).isEmpty()){
                 String raw=u.content().strip();int end=raw.lastIndexOf("</query>");if(end<0)return null;
-                query=raw.substring(raw.indexOf('>')+1,end).strip();break;
+                query=LocalTasks.query(raw);break;
             }
             if(msg instanceof Msg.Tool t&&receipt.isEmpty())receipt=t.content();
             if(msg instanceof Msg.Assistant a){

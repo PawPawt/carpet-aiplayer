@@ -1,0 +1,35 @@
+# trees
+sha256 31d5f5e1e53776767cdf60b3472f05ba3903760d6dcc184df330ac4d7cdce031
+installed mods 5
+DEPOSIT 1 total=4 before_replant=true
+REPLANT 1 expected=4 chest=4 held=0
+GROW 1 logs=10 expected=14
+LEAF_TICKS 100 groundBefore=13
+DEPOSIT 2 total=14 before_replant=true
+REPLANT 2 expected=14 chest=14 held=0
+GROW 2 logs=7 expected=21
+LEAF_TICKS 57 groundBefore=9
+DEPOSIT 3 total=21 before_replant=true
+REPLANT 3 expected=21 chest=21 held=0
+DEPOSIT 1 total=4 before_replant=true
+REPLANT 1 expected=4 chest=4 held=0
+GROW 1 logs=10 expected=14
+DEPOSIT 1 total=4 before_replant=true
+REPLANT 1 expected=4 chest=4 held=0
+STOP_SENT 136
+GROW 1 logs=10 expected=14
+STOP_AUDIT busy=false rounds=1 grown=1 expected=14 chest=4 held=0 planted=false ground=[]
+
+PASS workspace 15  砍金合欢树，把原木放进箱子并种上树苗，等长大再砍，重复这个过程三轮
+rounds=3 grown=2 expected=21 chest=21 held=0 planted=true ground=[] rounds=[('1', '4', '4'), ('2', '10', '14'), ('3', '7', '21')]
+Lua × 3  AP_ORCHARD:3:
+确认完成 3 轮，累计存入 21 根原木。已完成，最后一株也已补种。
+
+PASS workspace 16  砍金合欢树，把原木放进箱子并种上树苗，等长大再砍，重复这个过程三轮
+rounds=1 grown=1 expected=14 chest=4 held=0 planted=false ground=[] rounds=[('1', '4', '4')]
+Lua × 2  AP_ORCHARD:1:4:SAP
+确认完成 1 轮，累计存入 4 根原木。树苗不足，保留原树。
+
+PASS workspace 17  一直循环砍金合欢树，把原木存进箱子并补种树苗
+rounds=1 grown=1 expected=14 chest=4 held=0 planted=false ground=[]
+/ai stop (cancelled on purpose)

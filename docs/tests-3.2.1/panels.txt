@@ -1,0 +1,103 @@
+# panels
+sha256 31d5f5e1e53776767cdf60b3472f05ba3903760d6dcc184df330ac4d7cdce031
+installed mods 5
+
+PASS workspace 0  砍一棵金合欢树，把原木存进箱子，然后补种树苗
+chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} ground=[] digReceiptCount=1
+Lua × 1  AP_LOG:4:1:0:1
+本轮已存入 4 根原木。已补种。
+
+PASS workspace 1  帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+picked=true ownerTorches=4 ground=[]
+Lua × 2  DELIVERY_DONE
+做好了，成品都交到你背包里了。
+
+PASS workspace 2  把附近成熟的小麦收割后重新种上
+crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+Lua × 1  AP_CROP:1:1
+收获 1 株，成功补种 1 株。
+
+PASS workspace 3  去坐标 -50 116 71，绕开墙
+detour=2 dx=1 ground=[]
+Lua × 1  AP_ARRIVE
+已绕行到目标附近并核对位置。
+
+PASS workspace 4  从箱子里取出三块铁锭交给我
+ownerIron=3 chestIron=4 ground=[]
+Lua × 1  AP_GIVE:3:3
+已交到你背包里，共 3 件。
+
+PASS quick 0  砍一棵金合欢树，把原木存进箱子，然后补种树苗
+chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} ground=[] digReceiptCount=1
+Lua × 1  AP_LOG:4:1:0:1
+本轮已存入 4 根原木。已补种。
+
+PASS quick 1  帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+picked=true ownerTorches=4 ground=[]
+Lua × 2  DELIVERY_DONE
+做好了，成品都交到你背包里了。
+
+PASS quick 2  把附近成熟的小麦收割后重新种上
+crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+Lua × 1  AP_CROP:1:1
+收获 1 株，成功补种 1 株。
+
+PASS quick 3  去坐标 -50 116 71，绕开墙
+detour=2 dx=1 ground=[]
+Lua × 1  AP_ARRIVE
+已绕行到目标附近并核对位置。
+
+PASS quick 4  从箱子里取出三块铁锭交给我
+ownerIron=3 chestIron=4 ground=[]
+Lua × 1  AP_GIVE:3:3
+已交到你背包里，共 3 件。
+
+PASS button 0  砍一棵金合欢树，把原木存进箱子，然后补种树苗
+chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} ground=[] digReceiptCount=1
+Lua × 1  AP_LOG:4:1:0:1
+本轮已存入 4 根原木。已补种。
+
+PASS button 1  帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+picked=true ownerTorches=4 ground=[]
+Lua × 2  DELIVERY_DONE
+做好了，成品都交到你背包里了。
+
+PASS button 2  把附近成熟的小麦收割后重新种上
+crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+Lua × 1  AP_CROP:1:1
+收获 1 株，成功补种 1 株。
+
+PASS button 3  去坐标 -50 116 71，绕开墙
+detour=2 dx=1 ground=[]
+Lua × 1  AP_ARRIVE
+已绕行到目标附近并核对位置。
+
+PASS button 4  从箱子里取出三块铁锭交给我
+ownerIron=3 chestIron=4 ground=[]
+Lua × 1  AP_GIVE:3:3
+已交到你背包里，共 3 件。
+
+PASS quickbutton 0  砍一棵金合欢树，把原木存进箱子，然后补种树苗
+chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} ground=[] digReceiptCount=1
+Lua × 1  AP_LOG:4:1:0:1
+本轮已存入 4 根原木。已补种。
+
+PASS quickbutton 1  帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+picked=true ownerTorches=4 ground=[]
+Lua × 2  DELIVERY_DONE
+做好了，成品都交到你背包里了。
+
+PASS quickbutton 2  把附近成熟的小麦收割后重新种上
+crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+Lua × 1  AP_CROP:1:1
+收获 1 株，成功补种 1 株。
+
+PASS quickbutton 3  去坐标 -50 116 71，绕开墙
+detour=2 dx=1 ground=[]
+Lua × 1  AP_ARRIVE
+已绕行到目标附近并核对位置。
+
+PASS quickbutton 4  从箱子里取出三块铁锭交给我
+ownerIron=3 chestIron=4 ground=[]
+Lua × 1  AP_GIVE:3:3
+已交到你背包里，共 3 件。

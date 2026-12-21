@@ -109,7 +109,7 @@ public final class Companion implements ClientModInitializer {
             }
             return true;
         });
-        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{openSettings=false;Handoff.clear();VoiceInput.cancel();reset(true);cache=null;});
+        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{openSettings=false;Handoff.clear();LocalTasks.clear();VoiceInput.cancel();reset(true);cache=null;});
     }
     private static void reset(boolean forget){
         epoch++;pending=null;
@@ -163,6 +163,10 @@ public final class Companion implements ClientModInitializer {
     }
     static boolean requestBusy(){return active!=null;}
     static int handle(String verb,String input){
+        // Keep the question-only commands for ordinary scene and cache queries.
+        if((verb.equals("here")||verb.equals("refresh"))&&input.matches("^(?:请|帮我|请帮我)?(?:砍|伐木|把|收割|收获|补种|捡起|从箱|取出|去坐标|做|制作|合成).*(?:原木|小麦|收割|补种|捡起|取出|存进|交给我|绕开墙).*")
+                &&!input.matches(".*(?:怎么|如何|别|不要|禁止|可不可以|不许|为什么|吗|[?？]).*")
+                &&AgentBridge.dispatch(input.strip(),voiceTurn&&!approved))return 1;
         if(verb.equals("ask")&&!input.isBlank()&&AgentBridge.dispatch(input.strip(),voiceTurn&&!approved))return 1;
         if(verb.equals("stop"))AgentBridge.stop();
         if(!CARPET&&!Set.of("login","logout","shared","online","offline","help","clear","memory","forget").contains(verb)){

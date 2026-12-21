@@ -1,0 +1,128 @@
+# pack
+sha256 31d5f5e1e53776767cdf60b3472f05ba3903760d6dcc184df330ac4d7cdce031
+installed mods 45
+
+PASS @AI 0  砍一棵金合欢树，把原木存进箱子，然后补种树苗
+chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} ground=[] digReceiptCount=1
+Lua × 1  AP_LOG:4:1:0:1
+本轮已存入 4 根原木。已补种。
+
+PASS @AI 1  帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+picked=true ownerTorches=4 ground=[]
+Lua × 2  DELIVERY_DONE
+做好了，成品都交到你背包里了。
+
+PASS @AI 2  把附近成熟的小麦收割后重新种上
+crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+Lua × 1  AP_CROP:1:1
+收获 1 株，成功补种 1 株。
+
+PASS @AI 3  去坐标 -50 116 71，绕开墙
+detour=2 dx=1 ground=[]
+Lua × 1  AP_ARRIVE
+已绕行到目标附近并核对位置。
+
+PASS @AI 4  从箱子里取出三块铁锭交给我
+ownerIron=3 chestIron=4 ground=[]
+Lua × 1  AP_GIVE:3:3
+已交到你背包里，共 3 件。
+
+PASS ＠AI 0  砍一棵金合欢树，把原木存进箱子，然后补种树苗
+chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} ground=[] digReceiptCount=1
+Lua × 1  AP_LOG:4:1:0:1
+本轮已存入 4 根原木。已补种。
+
+PASS ＠AI 1  帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+picked=true ownerTorches=4 ground=[]
+Lua × 2  DELIVERY_DONE
+做好了，成品都交到你背包里了。
+
+PASS ＠AI 2  把附近成熟的小麦收割后重新种上
+crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+Lua × 1  AP_CROP:1:1
+收获 1 株，成功补种 1 株。
+
+PASS ＠AI 3  去坐标 -50 116 71，绕开墙
+detour=2 dx=1 ground=[]
+Lua × 1  AP_ARRIVE
+已绕行到目标附近并核对位置。
+
+PASS ＠AI 4  从箱子里取出三块铁锭交给我
+ownerIron=3 chestIron=4 ground=[]
+Lua × 1  AP_GIVE:3:3
+已交到你背包里，共 3 件。
+
+PASS @MC_GPT 0  砍一棵金合欢树，把原木存进箱子，然后补种树苗
+chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} ground=[] digReceiptCount=1
+Lua × 1  AP_LOG:4:1:0:1
+本轮已存入 4 根原木。已补种。
+
+PASS @MC_GPT 1  帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+picked=true ownerTorches=4 ground=[]
+Lua × 2  DELIVERY_DONE
+做好了，成品都交到你背包里了。
+
+PASS @MC_GPT 2  把附近成熟的小麦收割后重新种上
+crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+Lua × 1  AP_CROP:1:1
+收获 1 株，成功补种 1 株。
+
+PASS @MC_GPT 3  去坐标 -50 116 71，绕开墙
+detour=2 dx=1 ground=[]
+Lua × 1  AP_ARRIVE
+已绕行到目标附近并核对位置。
+
+PASS @MC_GPT 4  从箱子里取出三块铁锭交给我
+ownerIron=3 chestIron=4 ground=[]
+Lua × 1  AP_GIVE:3:3
+已交到你背包里，共 3 件。
+
+PASS V 0  砍一棵金合欢树，把原木存进箱子，然后补种树苗。
+chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} ground=[] digReceiptCount=1
+Lua × 1  AP_LOG:4:1:0:1
+本轮已存入 4 根原木。已补种。
+
+PASS V 1  帮我做4根火把，煤炭掉在地上，自己捡起来用，做好交给我。
+picked=true ownerTorches=4 ground=[]
+Lua × 2  DELIVERY_DONE
+做好了，成品都交到你背包里了。
+
+PASS V 2  把附近成熟的小麦收割后重新种上。
+crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+Lua × 1  AP_CROP:1:1
+收获 1 株，成功补种 1 株。
+
+PASS V 3  去坐标横坐标-50，高度116，纵坐标71绕开墙。
+detour=2 dx=1 (first log truncated) / rerun: detour=2 dx=1 ground=[]
+Lua × 1  AP_ARRIVE
+已绕行到目标附近并核对位置。
+
+PASS V 4  从箱子里取出3块铁锭交给我。
+ownerIron=3 chestIron=4 ground=[]
+Lua × 1  AP_GIVE:3:3
+已交到你背包里，共 3 件。
+
+PASS J 0  砍一棵金合欢树，把原木存进箱子，然后补种树苗。
+chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} ground=[] digReceiptCount=1
+Lua × 1  AP_LOG:4:1:0:1
+本轮已存入 4 根原木。已补种。
+
+PASS J 1  帮我做4根火把，煤炭掉在地上，自己捡起来用，做好交给我。
+picked=true ownerTorches=4 ground=[]
+Lua × 2  DELIVERY_DONE
+做好了，成品都交到你背包里了。
+
+PASS J 2  把附近成熟的小麦收割后重新种上。
+crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+Lua × 1  AP_CROP:1:1
+收获 1 株，成功补种 1 株。
+
+PASS J 3  去坐标横坐标-50，高度116，纵坐标71绕开墙。
+detour=2 dx=1 ground=[]
+Lua × 1  AP_ARRIVE
+已绕行到目标附近并核对位置。
+
+PASS J 4  从箱子里取出3块铁锭交给我。
+ownerIron=3 chestIron=4 ground=[]
+Lua × 1  AP_GIVE:3:3
+已交到你背包里，共 3 件。

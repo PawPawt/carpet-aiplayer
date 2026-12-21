@@ -1,0 +1,8 @@
+# recheck
+sha256 31d5f5e1e53776767cdf60b3472f05ba3903760d6dcc184df330ac4d7cdce031
+installed mods 5
+
+PASS /ai_refresh 3  去坐标 -50 116 71，绕开墙
+detour=2 dx=1 ground=[]
+Lua × 1  AP_ARRIVE
+已绕行到目标附近并核对位置。
