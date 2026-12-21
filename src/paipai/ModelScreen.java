@@ -30,9 +30,9 @@ public final class ModelScreen extends class_437 {
         Thread t=new Thread(()->{
             String msg="";
             try{
-                VoiceSpeaker.speak("我在呢！咱们先去收小麦，回来再做面包，好不好？");
+                VoiceSpeaker.speak(VoiceTone.serena()?AudioBridge.SAMPLE:"我在呢！咱们先去收小麦，回来再做面包，好不好？");
                 if(VoiceSpeaker.usedFallback())msg="神经语音未加载，这次使用了系统原声。";
-            }catch(Exception e){msg="试听失败，请检查默认播放设备和语音文件。";}
+            }catch(Exception e){msg="试听失败，请检查音频设备、CUDA 和语音组件。";}
             if(playing==Thread.currentThread()){speechStatus=msg;playing=null;}
         },"MC_GPT voice preview");
         playing=t;t.setDaemon(true);t.start();update();
@@ -68,12 +68,12 @@ public final class ModelScreen extends class_437 {
         top=Math.max(2,(field_22790-height)/2);bar=top+19;listY=bar+40;foot=listY+step*5;
         int bw=(width-8)/3;
         backend=button(left,bar,bw,20,"",()->{AiModels.cycle();update();},"自动优先尝试 CUDA，失败后改用 CPU。强制 CUDA 时失败会明确提示。");
-        network=button(left+bw+4,bar,bw,20,"",()->{Companion.mode(!Companion.offline());update();},"仅本地不调用云端。混合模式先用本地规则和模型，未生成回复时才转给 Codex。/ai refresh 可直接请求云端。");
+        network=button(left+bw+4,bar,bw,20,"",()->field_22787.method_1507(parent instanceof AgentScreen?parent:new AgentScreen(this)),"选择 Numen 原接口、Codex 登录或本地 Qwen。可测试麦克风。");
         voice=button(left+2*bw+8,bar,width-2*bw-8,20,"",()->{
-            if(AiModels.voice||VoiceBackend.available())AiModels.save(AiModels.selected(),AiModels.backend,!AiModels.voice);
+            if(!AudioBridge.local())field_22787.method_1507(parent instanceof AgentScreen?parent:new AgentScreen(this));else if(AiModels.voice||VoiceBackend.available())AiModels.save(AiModels.selected(),AiModels.backend,!AiModels.voice);
             else AiModels.notice="需要 Windows 本地中文语音组件";
             update();
-        },"单人世界按键开始或结束连续对话。停顿自动识别，在聊天栏显示并朗读回复。修改世界的任务可语音确认。打开菜单或切出游戏会停止。");
+        },"V 按住说话，J 连续对话。快捷键可改。点击中间的模型来源可单独测试识别。");
         action=wide?78:64;columns=width-action-10;sub=left+columns;
         for(int i=0;i<AiModels.all.size();i++){
             final var m=AiModels.all.get(i);
@@ -82,7 +82,7 @@ public final class ModelScreen extends class_437 {
                 m.name()+" · "+m.quant()+"\n"+m.size()+" · 模型建议显存 "+m.gpu()+"\n仅从 Qwen 官方仓库下载，逐文件校验。需另外为游戏预留显存。"));
         }
         int y=foot+22;
-        tone=button(left,y,bw,20,"",()->soundChoice(true),"点按轮换两种女声、两种男声和系统原声。音色立即保存。");
+        tone=button(left,y,bw,20,"",()->soundChoice(true),"Serena 使用本机 CUDA 和试听原速。可切换四种其他音色和系统原声。");
         speed=button(left+bw+4,y,bw,20,"",()->soundChoice(false),"切换 0.9、1.0、1.1 和 1.2 倍语速。");
         preview=button(left+2*bw+8,y,width-2*bw-8,20,"试听",this::listen,"在本机试听选中的声音。无需开启麦克风，点第二次可停止。");
         y+=24;
@@ -93,12 +93,13 @@ public final class ModelScreen extends class_437 {
     }
     private void label(class_4185 b,String text){if(!b.method_25369().getString().equals(text))b.method_25355(txt(text));}
     private void update(){
+        speed.field_22763=!VoiceTone.serena();
         if(confirm!=null&&System.nanoTime()>=expiry)confirm=null;
         backend.field_22763=!LocalModel.busy();
-        label(backend,"推理："+AiModels.engine());label(voice,AiModels.voice?"语音：开":"语音：关");
+        label(backend,"推理："+AiModels.engine());label(voice,!AudioBridge.local()?"原版语音":AiModels.voice?"语音：开":"语音：关");
         label(tone,"音色："+VoiceTone.label());label(speed,"语速："+VoiceTone.speed());
         label(preview,playing!=null?"停止试听":"试听");
-        label(network,Companion.offline()?"仅本地":"本地 + 云端");
+        label(network,AgentBridge.label());
         label(keys,"按键："+field_22793.method_27523(VoiceInput.binding(),keys.method_25368()-35));
         check.field_22763=LocalModel.ready()&&!LocalModel.busy();
         for(int i=0;i<rows.size();i++){
@@ -122,8 +123,8 @@ public final class ModelScreen extends class_437 {
         g.method_25294(left-5,top-4,r+5,foot+71,0xF2121D29);
         g.method_25294(left-5,top-4,r+5,top-2,0xFF4ED3A8);
         draw(g,"AI 玩家",left+3,top+5,MINT,49);
-        draw(g,"Qwen2.5 Instruct  /  Q4_K_M",left+53,top+5,WHITE,width-125);
-        String version="2.2.1";
+        draw(g,"Numen  /  模型与语音",left+53,top+5,WHITE,width-125);
+        String version="3.1.0";
         draw(g,version,r-5-field_22793.method_1727(version),top+5,LIGHT,43);
         int sizeX=left+(wide?columns*25/100:columns*21/100);
         int gpuX=left+(wide?columns*49/100:columns*47/100);

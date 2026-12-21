@@ -17,6 +17,7 @@ final class VoiceBackend {
             "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
 
     static boolean available() {
+        if(AudioBridge.local())return AudioBridge.installed();
         return System.getProperty("os.name","").toLowerCase(Locale.ROOT).startsWith("windows")
                 && Files.isRegularFile(EXE);
     }
@@ -110,6 +111,10 @@ final class VoiceBackend {
         if(!available()) throw new IOException("此电脑无法使用 Windows 本地中文语音识别。");
         if(!Files.isRegularFile(wav) || Files.size(wav)<44 || Files.size(wav)>3_200_000)
             throw new IOException("录音无效或过长，请重新录制。");
+        if(AudioBridge.local())try(var stream=AudioSystem.getAudioInputStream(wav.toFile())){
+            if(!stream.getFormat().matches(new AudioFormat(16000f,16,1,true,false)))throw new IOException("需要 16kHz 单声道录音");
+            return AudioBridge.recognize(stream.readAllBytes());
+        }
         int[] bounds=speechBounds(wav);
         if(bounds[1]-bounds[0]<100)return "";
         var builder=new ProcessBuilder(EXE.toString(),"-NoLogo","-NoProfile","-NonInteractive","-WindowStyle","Hidden","-Command",SCRIPT);

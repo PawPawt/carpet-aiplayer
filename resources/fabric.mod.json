@@ -1,32 +1,77 @@
 {
   "schemaVersion": 1,
-  "id": "carpet-aiplayer",
-  "version": "2.2.1",
+  "id": "aiplayer",
+  "version": "3.1.0",
   "name": "carpet-aiplayer",
-  "description": "中文 AI 假人 · 本地模型切换、CUDA 推理与本地连续语音对话。在模组菜单里打开配置。",
-  "breaks": {
-    "carpet_companion": "*"
-  },
-  "mixins": [
-    "paipai.boat.mixins.json"
+  "description": "中文 AI 伙伴 · Lua 任务与自动制作 · 本地 Qwen / Codex 登录 / 自选模型接口 · 中文语音",
+  "authors": [
+    "PawPawt"
   ],
-  "environment": "client",
+  "contact": {
+    "homepage": "https://github.com/PawPawt/carpet-aiplayer",
+    "sources": "https://github.com/PawPawt/carpet-aiplayer",
+    "issues": "https://github.com/PawPawt/carpet-aiplayer/issues"
+  },
+  "license": "LGPL-3.0-only",
+  "icon": "numen.png",
+  "environment": "*",
   "entrypoints": {
+    "main": [
+      "com.dwinovo.numen.api.NumenMod",
+      "com.dwinovo.numen.plugins.minecraft.NumenContentFabric"
+    ],
     "client": [
+      "com.dwinovo.numen.api.NumenFabricClient",
+      "com.dwinovo.numen.plugins.minecraft.NumenContentFabricClient",
       "paipai.Companion"
+    ],
+    "fabric-datagen": [
+      "com.dwinovo.numen.api.data.FabricDataGenerators",
+      "com.dwinovo.numen.plugins.minecraft.data.FabricDataGenerators"
+    ],
+    "jei_mod_plugin": [
+      "com.dwinovo.numen.plugins.jei.NumenJeiPlugin"
     ],
     "modmenu": [
       "paipai.ModelMenu"
     ]
   },
+  "mixins": [
+    "numen.mixins.json",
+    "numen.fabric.mixins.json",
+    "numen.fabric.architectury.mixins.json",
+    "numen_minecraft.mixins.json",
+    "paipai.boat.mixins.json",
+    "paipai.numen.mixins.json"
+  ],
   "depends": {
-    "minecraft": "1.20.4",
-    "java": ">=17",
-    "fabricloader": ">=0.15.0",
+    "fabricloader": ">=0.18.1",
     "fabric-api": "*",
-    "carpet": ">=1.4.128"
+    "minecraft": "1.20.4",
+    "java": ">=17"
   },
+  "jars": [
+    {
+      "file": "META-INF/jars/commonmark-0.30.1.jar"
+    },
+    {
+      "file": "META-INF/jars/commonmark-ext-gfm-strikethrough-0.30.1.jar"
+    },
+    {
+      "file": "META-INF/jars/sqlite-jdbc-3.54.1.0.jar"
+    }
+  ],
   "suggests": {
+    "carpet": ">=1.4.128",
     "modmenu": ">=9.0.0"
-  }
+  },
+  "breaks": {
+    "carpet_companion": "*",
+    "carpet-aiplayer": "*",
+    "numen": "*",
+    "numen_minecraft": "*"
+  },
+  "contributors": [
+    "Dwinovo (Numen 0.1.7-beta)"
+  ]
 }

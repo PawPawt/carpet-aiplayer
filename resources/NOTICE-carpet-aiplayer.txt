@@ -1,0 +1,18 @@
+carpet-aiplayer 3.1.0 / Fabric 1.20.4
+Maintained by PawPawt. This is an independent community modification.
+Code in this combined distribution is offered under LGPL-3.0-only, subject to
+the original terms of the included third-party components. See LICENSE_numen,
+COPYING_numen, LICENSE_numen-lua and the bundled libraries for their notices.
+
+Derived from Numen and Numen Minecraft 0.1.7-beta by Dwinovo.
+Corresponding upstream source and build scripts (v0.1.7-1.20.4-beta)
+https://github.com/Dwinovo/minecraft-numen/tree/13d29b3ee0ab57006ce1931551dd200818476744
+Adaptation source and rebuild instructions
+https://github.com/PawPawt/carpet-aiplayer/tree/main
+Changes on 2026-12-22 include a unified Fabric entry point and metadata,
+replacement FabricPlatformHelper for two bundled resource roots, local and
+Codex model bridges, voice integration, order planning, and optional Carpet
+support. The upstream reserved UI art and mod icons are excluded and replaced
+by original graphics. The original asset notice is included to document
+provenance and third-party provider logo terms. Provider marks identify their
+respective services. No upstream endorsement is implied.

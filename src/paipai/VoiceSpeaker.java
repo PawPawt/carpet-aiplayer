@@ -59,7 +59,7 @@ final class VoiceSpeaker {
     private static volatile boolean fallback;
     static boolean usedFallback(){return fallback;}
     static boolean available(){
-        return Kokoro.installed()||systemAvailable();
+        return VoiceTone.serena()||Kokoro.installed()||systemAvailable();
     }
     private static boolean systemAvailable(){
         return System.getProperty("os.name","").toLowerCase(Locale.ROOT).startsWith("windows")
@@ -86,6 +86,21 @@ final class VoiceSpeaker {
         if(old!=null)old.abort();
         try {
             fallback=false;
+            if(VoiceTone.serena()){
+                var total=new ByteArrayOutputStream();
+                while(!plain.isEmpty()&&!job.stopped()){
+                    int cut=Math.min(62,plain.length());
+                    if(cut<plain.length()){
+                        for(int i=cut-1;i>18;i--)if("。！？；，,!?".indexOf(plain.charAt(i))>=0){cut=i+1;break;}
+                        if(Character.isHighSurrogate(plain.charAt(cut-1)))cut--;
+                    }
+                    byte[] bytes=AudioBridge.serena(plain.substring(0,cut),p->{job.child=p;if(job.stopped())p.destroyForcibly();});
+                    if(job.stopped())return EMPTY;
+                    if(playback)job.play(bytes);else total.write(bytes);
+                    plain=plain.substring(cut).strip();
+                }
+                return total.toByteArray();
+            }
             if(VoiceTone.neural()){
                 if(Kokoro.installed()){
                     try{return job.neural(plain,playback);}

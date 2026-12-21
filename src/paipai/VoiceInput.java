@@ -32,11 +32,11 @@ final class VoiceInput {
     static boolean active(){return current!=null;}
     static boolean listening(){Session s=current;return s!=null&&s.listening;}
     static boolean awaitingConfirmation(){Session s=current;return s!=null&&s.request!=null&&System.nanoTime()<s.confirmBy;}
-    static String binding(){return key==null?"V":key.method_16007().getString();}
+    static String binding(){return key==null?"J":key.method_16007().getString();}
     static void init(){
-        key=KeyBindingHelper.registerKeyBinding(new class_304("key.carpet-aiplayer.voice",86,"key.categories.carpet-aiplayer"));
+        key=KeyBindingHelper.registerKeyBinding(new class_304("key.carpet-aiplayer.voice",74,"key.categories.carpet-aiplayer"));
         ClientTickEvents.END_CLIENT_TICK.register(VoiceInput::tick);
-        ClientLifecycleEvents.CLIENT_STOPPING.register(mc->{cancel();AiModels.pause();LocalModel.cancel();Kokoro.stop();});
+        ClientLifecycleEvents.CLIENT_STOPPING.register(mc->{cancel();AiModels.pause();LocalModel.cancel();Kokoro.stop();AudioBridge.close();});
     }
     static void cancel(){
         Session s=current;if(s==null)return;
@@ -51,16 +51,16 @@ final class VoiceInput {
         if(!inWorld(mc)||current!=null&&mc.method_1576()!=current.world){cancel();return;}
         if(toggle){
             if(current!=null){cancel();overlay(mc,"语音对话已结束 · 麦克风已关闭");return;}
-            if(!AiModels.voice){overlay(mc,"请先在模组菜单 → carpet-aiplayer 中开启语音");return;}
-            if(!VoiceBackend.available()){overlay(mc,"未找到 Windows 本地中文语音组件");return;}
-            var s=new Session(mc.method_1576());current=s;Kokoro.warm();
+            if(!AiModels.voice||!AudioBridge.local()){overlay(mc,"请先在模组菜单 → carpet-aiplayer 中开启语音");return;}
+            if(!VoiceBackend.available()){overlay(mc,"缺少本地识别组件");return;}
+            var s=new Session(mc.method_1576());current=s;if(VoiceTone.neural())Kokoro.warm();
             s.worker=new Thread(()->loop(mc,s),"MC_GPT private dialogue");s.worker.setDaemon(true);s.worker.start();
         }
         var s=current;
         if(s!=null){
             if(s.request!=null&&!awaitingConfirmation()){s.request=null;Companion.cancelVoicePlan();Companion.info("语音确认超时，已取消。");}
             String label=s.listening?(awaitingConfirmation()?"请说「确认执行」或「取消执行」":"正在听"):s.phase;
-            overlay(mc,(Companion.offline()?"本地语音":"语音 · 可联网")+"  ·  "+label+"  ·  "+binding()+" 结束");
+            overlay(mc,AgentBridge.label()+"  ·  "+label+"  ·  "+binding()+" 结束");
         }
     }
     static void onReply(String prefix,String text){
@@ -118,6 +118,7 @@ final class VoiceInput {
                     }
                     Thread.sleep(260);continue;
                 }
+                if(AudioBridge.speaking()||com.dwinovo.numen.api.client.stt.VoiceInputController.isActive()){s.phase="等待语音结束";Thread.sleep(90);continue;}
                 if(Companion.voiceBusy()){s.phase="正在思考";Thread.sleep(45);continue;}
                 s.phase="准备收音";byte[] audio=capture(s);
                 if(!s.alive())break;
@@ -155,6 +156,7 @@ final class VoiceInput {
             line.start();s.listening=true;
             int offset=0;
             while(s.alive()&&s.speech.isEmpty()){
+                if(AudioBridge.speaking()||com.dwinovo.numen.api.client.stt.VoiceInputController.isActive())return null;
                 int available=Math.min(size-offset,line.available())&~1;
                 if(available<=0){Thread.sleep(8);continue;}
                 int read=line.read(frame,offset,available);
@@ -172,7 +174,7 @@ final class VoiceInput {
                 }else data.write(frame);
                 frames++;
                 if(energy>Math.max(135,floor*1.75)){quiet=0;spoken++;}else quiet++;
-                if(quiet>=34||frames>=735){
+                if(quiet>=43||frames>=1350){
                     if(spoken>=7)break;
                     high=quiet=frames=spoken=0;data.reset();
                 }
@@ -185,6 +187,7 @@ final class VoiceInput {
             var converted=AudioSystem.getAudioInputStream(FORMAT,stream)){return converted.readAllBytes();}
     }
     static String transcribe(byte[] pcm)throws Exception{
+        if(AudioBridge.local())return AudioBridge.recognize(pcm);
         Path temp=Files.createTempFile("carpet-voice-",".wav");
         try(var wave=new AudioInputStream(new ByteArrayInputStream(pcm),FORMAT,pcm.length/2)){
             AudioSystem.write(wave,AudioFileFormat.Type.WAVE,temp.toFile());

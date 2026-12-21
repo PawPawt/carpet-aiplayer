@@ -31,6 +31,7 @@ final class AiModels {
     static final List<Model> all=readCatalog();
     static volatile String backend="auto";
     static volatile boolean voice=false;
+    static volatile String route="local",audio="local";
     private static volatile Model selected=all.get(0);
     static volatile String notice="";
     static volatile int percent;
@@ -43,6 +44,8 @@ final class AiModels {
             var obj=JsonParser.parseString(Files.readString(cfg)).getAsJsonObject();
             if(obj.has("model"))for(var m:all)if(m.id.equals(obj.get("model").getAsString()))selected=m;
             if(obj.has("backend")&&Set.of("auto","cpu","cuda").contains(obj.get("backend").getAsString()))backend=obj.get("backend").getAsString();
+            if(obj.has("route")&&Set.of("numen","codex","local").contains(obj.get("route").getAsString()))route=obj.get("route").getAsString();
+            if(obj.has("audio")&&"numen".equals(obj.get("audio").getAsString()))audio="numen";
             if(obj.has("voice"))voice=obj.get("voice").getAsBoolean();
             if(obj.has("tone")){
                 int v=obj.get("tone").getAsInt();
@@ -71,7 +74,7 @@ final class AiModels {
     static synchronized boolean save(Model model,String engine,boolean enabled){
         try{
             var obj=new JsonObject();
-            obj.addProperty("model",model.id);obj.addProperty("backend",engine);obj.addProperty("voice",enabled);obj.addProperty("tone",VoiceTone.choice);obj.addProperty("speechRate",VoiceTone.rate);
+            obj.addProperty("route",route);obj.addProperty("audio",audio);obj.addProperty("model",model.id);obj.addProperty("backend",engine);obj.addProperty("voice",enabled);obj.addProperty("tone",VoiceTone.choice);obj.addProperty("speechRate",VoiceTone.rate);
             Files.createDirectories(cfg.getParent());
             var tmp=Files.createTempFile(cfg.getParent(),"settings-",".tmp");
             try{Files.writeString(tmp,gson.toJson(obj));move(tmp,cfg);}finally{Files.deleteIfExists(tmp);}

@@ -4,3 +4,4 @@ resources/** -text
 *.png binary
 *.zip binary
 *.exe binary
+versions/2.2.1/resources/** -text

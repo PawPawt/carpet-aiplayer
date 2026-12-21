@@ -95,6 +95,9 @@ final class Codex {
     }
     static String ask(String json,boolean separate) throws Exception {return complete(json,separate,RULES);}
     static String complete(String json,boolean separate,String rules) throws Exception {
+        return generate(json,separate,rules,false);
+    }
+    static String generate(String json,boolean separate,String rules,boolean agent) throws Exception {
         if (run(separate,List.of("login","status"),null,12).exit!=0)
             throw new IllegalStateException("未登录，请输入 /ai login 登录游戏专用账号。");
         List<String> options = new ArrayList<>(List.of("exec","--ephemeral","--ignore-user-config",
@@ -104,6 +107,7 @@ final class Codex {
         Collections.addAll(options, "-c","web_search=\"disabled\"","-c","model_reasoning_effort=\"low\"","-");
         Result r = run(separate,options,rules+"\n"+json+"\n",90);
         if (r.exit!=0 || r.text.isBlank()) throw new IllegalStateException("没有收到回复。请检查网络、账号授权或 Codex 额度，必要时用 /ai login 重新登录。");
+        if(agent)return r.text;
         String cleaned=r.text.replaceAll("[\\p{Cc}\\p{Cf}§]+"," ").replaceAll("\\s+"," ").strip();
         if (cleaned.isEmpty()) throw new IOException();
         return cleaned.codePointCount(0,cleaned.length())<=620 ? cleaned : cleaned.substring(0,cleaned.offsetByCodePoints(0,620))+"…";

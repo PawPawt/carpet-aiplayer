@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "carpet-aiplayer",
+  "version": "2.2.1",
+  "name": "carpet-aiplayer",
+  "description": "中文 AI 假人 · 本地模型切换、CUDA 推理与本地连续语音对话。在模组菜单里打开配置。",
+  "breaks": {
+    "carpet_companion": "*"
+  },
+  "mixins": [
+    "paipai.boat.mixins.json"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "paipai.Companion"
+    ],
+    "modmenu": [
+      "paipai.ModelMenu"
+    ]
+  },
+  "depends": {
+    "minecraft": "1.20.4",
+    "java": ">=17",
+    "fabricloader": ">=0.15.0",
+    "fabric-api": "*",
+    "carpet": ">=1.4.128"
+  },
+  "suggests": {
+    "modmenu": ">=9.0.0"
+  }
+}

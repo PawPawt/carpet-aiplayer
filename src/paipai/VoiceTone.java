@@ -7,14 +7,15 @@ import java.util.regex.Pattern;
 
 final class VoiceTone {
     private VoiceTone(){}
-    static final String[] LABELS={"女声一","女声二","男声一","男声二","系统原声"};
-    static final int[] IDS={10,28,58,70,-1};
+    static final String[] LABELS={"女声一","女声二","男声一","男声二","系统原声","Serena"};
+    static final int[] IDS={10,28,58,70,-1,-2};
     static final int[] RATES={90,100,110,120};
     static volatile int choice=0;
     static volatile int rate=110;
+    static boolean serena(){return choice==5;}
     static boolean neural(){return IDS[choice]>=0;}
     static String label(){return LABELS[choice];}
-    static String speed(){return String.format(Locale.ROOT,"%.1f ×",rate/100.0);}
+    static String speed(){if(serena())return "原速";return String.format(Locale.ROOT,"%.1f ×",rate/100.0);}
     static String forSpeech(String s){
         String raw=s.replaceAll("§[0-9A-FK-ORa-fk-or]","").replaceAll("[\\p{Cc}\\p{Cf}]+"," ").strip();
         if(raw.contains("请先用 /ai spawn"))return "先把我叫出来吧。你可以直接说，召唤假人。";

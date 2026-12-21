@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "paipai.bridge",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "MindMixin",
+    "SpeechMixin",
+    "RecognitionMixin",
+    "HandoffMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

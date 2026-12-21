@@ -305,4 +305,67 @@ final class Crafting {
         if (planks && options.length == class_1856.method_8106(class_3489.field_15537).method_8105().length) return "planks";
         return null;
     }
+    // Simulate only. Never write inventory slots here. Numen performs the resulting moves.
+    static String lua(class_3222 bot,Map<String,Integer> order,Map<Integer,String> boxes,Map<Integer,Map<String,Integer>> stock,boolean give,boolean table){
+        for(int width:new int[]{2,3}){
+            var plan=new Crafting(bot,width,false);
+            plan.budget=1500;
+            var available=new LinkedHashMap<String,Integer>();
+            for(var stack:plan.bag)if(plan.usable(stack))available.merge(DeliveryPlan.key(stack.method_7909()),stack.method_7947(),Integer::sum);
+            for(var box:stock.values())for(var entry:box.entrySet()){
+                var type=Storage.resolve(entry.getKey());if(type==null)continue;
+                Storage.insert(bot.method_31548(),plan.bag,new class_1799(type,entry.getValue()));
+            }
+            var required=new LinkedHashMap<String,Integer>();
+            if(width==3&&!table)required.put("minecraft:crafting_table",1);
+            order.forEach((id,n)->required.merge(id,n,Integer::sum));
+            boolean valid=true;
+            for(var entry:required.entrySet()){
+                var type=Storage.resolve(entry.getKey());int n=entry.getValue();
+                for(var st:plan.bag)if(st.method_31574(type)&&plan.usable(st))n-=st.method_7947();
+                if(n>0&&plan.produce(entry.getKey(),n)<n){valid=false;break;}
+                int reserved=entry.getValue();
+                for(int j=0;j<plan.bag.length&&reserved>0;j++){
+                    var st=plan.bag[j];if(!st.method_31574(type)||!plan.usable(st))continue;
+                    int take=Math.min(st.method_7947(),reserved);reserved-=take;
+                    plan.bag[j]=st.method_46651(st.method_7947()-take);
+                }
+                if(reserved>0){valid=false;break;}
+            }
+            if(!valid||plan.history.size()>100)continue;
+            var net=new LinkedHashMap<String,Integer>();var peak=new LinkedHashMap<String,Integer>();
+            var steps=new ArrayList<Map.Entry<String,Integer>>();
+            for(var step:plan.history){
+                String name=DeliveryPlan.key(step.output.method_7909());int size=step.output.method_7947();
+
+                for(var slot:step.inputs)if(!slot.method_7960())net.merge(DeliveryPlan.key(slot.method_7909()),slot.method_7947(),Integer::sum);
+                net.forEach((k,v)->peak.merge(k,v,Math::max));
+                net.merge(name,-size,Integer::sum);
+                if(!steps.isEmpty()&&name.equals(steps.get(steps.size()-1).getKey()))size+=steps.remove(steps.size()-1).getValue();
+                steps.add(Map.entry(name,size));
+            }
+            var code=new StringBuilder(DeliveryPlan.PREFIX);
+            required.forEach((k,v)->net.merge(k,v,Integer::sum));
+            peak.forEach((k,v)->net.merge(k,v,Math::max));
+            for(var key:net.keySet())net.computeIfPresent(key,(k,v)->v-available.getOrDefault(k,0));
+            for(var b:stock.entrySet())for(var slot:b.getValue().entrySet()){
+                int n=Math.min(slot.getValue(),net.getOrDefault(slot.getKey(),0));if(n<=0)continue;
+                if(b.getKey()<0){
+                    code.append("do local id='").append(slot.getKey()).append("' local before=m.count(id) local got=false\n")
+                        .append("for _,e in ipairs(m.entities('item',{radius=20})) do if e.item==id then m.walk(e) m.wait(0.25) if m.count(id)>before then got=true break end end end\n")
+                        .append("assert(got,'missing pickup '..id) end\n");
+                }else code.append("m.take(").append(boxes.get(b.getKey())).append(",'").append(slot.getKey()).append("',").append(n).append(")\n");
+                net.merge(slot.getKey(),-n,Integer::sum);
+            }
+            if(net.values().stream().anyMatch(n->n>0))continue;
+            for(var step:steps)code.append("m.make('").append(step.getKey()).append("',").append(step.getValue()).append(")\n");
+            order.forEach((id,n)->code.append("assert(m.count('").append(id).append("')>=").append(n).append(",'missing ").append(id).append("')\n"));
+            if(give){
+                code.append("local owner=m.owner()\nassert(owner.online,'offline')\nm.walk(owner.pos,1)\n");
+                order.forEach((id,n)->code.append("assert(m.give(m.owner(),'").append(id).append("',").append(n).append(")==").append(n).append(",'delivery incomplete')\n"));
+            }
+            code.append(give?"print('DELIVERY_DONE')":"print('CRAFT_DONE')");
+            return code.toString();
+        }return null;
+    }
 }

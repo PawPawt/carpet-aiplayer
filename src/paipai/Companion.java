@@ -23,6 +23,7 @@ public final class Companion implements ClientModInitializer {
     private static int epoch;
     private static long cooldown;
     private static final String[] verbs={"help","ask","here","status","spawn","dismiss","clear","stop","tree","login","logout","shared","offline","online","memory","forget","refresh","plan","run","confirm","skills","orchard","cleararea","forgetskills","walk","order","go","craft","get","mine","farm","deposit","withdraw","give","sort","inspect","smelt","mark","visit"};
+    private static final boolean CARPET=FabricLoader.getInstance().isModLoaded("carpet");
     private static final Path OFFLINE = FabricLoader.getInstance().getConfigDir().resolve("carpet-companion.offline");
     private static boolean offline=Files.exists(OFFLINE);
     private static Knowledge cache;
@@ -54,9 +55,14 @@ public final class Companion implements ClientModInitializer {
             .method_10852(class_2561.method_43470(message).method_54663(0xF4F6FA)));
     }
     static void info(String message){line("[AI]",0x63DFC1,message);}
+    private static boolean openSettings;
     private static void help(){
+        info("carpet-aiplayer · /ai settings 打开设置 · 当前模型来源 "+AgentBridge.label());
+        info("在伙伴列表选中伙伴，输入 @AI 帮我做一把石镐 或用语音下达任务。/ai stop 停止。");
+        info("/ai login 独立登录  ·  /ai logout 退出独立账号  ·  /ai shared 改用当前 Codex 账号");
+        if(!CARPET)return;
         info("模组菜单中开启语音后，按 "+VoiceInput.binding()+" 连续对话，再按一次结束。停顿后自动识别，回复同时显示和朗读。");
-        info("按 T 输入 @AI 你好 或 /ai 你好。本地优先，未识别的对话才会使用 Codex 额度。");
+        info("没有选中伙伴时，可以使用以下 Carpet 假人指令。");
         info("本地示例  ·  现在几点  ·  我有多少原木  ·  看我  ·  蹲下  ·  站起来  ·  切到第2格");
         info("/ai here 问题  附上维度、时间、天气、血量和手持物品。/ai clear 清空本次对话。");
         info("/ai spawn 或 /player MC_GPT spawn 原位召唤  ·  /ai dismiss 下线  ·  /ai status 状态");
@@ -67,15 +73,22 @@ public final class Companion implements ClientModInitializer {
         info("交货示例  ·  @AI 我缺两把铁斧  ·  @AI 帮我做两座传送木碑  ·  /ai order chest 2");
         info("规划  ·  /ai plan 任务  ·  /ai confirm 确认  ·  /ai run mine iron_ore 2; sort  ·  /ai skills");
         info("工作  ·  /ai go 12 64 -8  ·  /ai orchard 3 bone  ·  /ai farm wheat 8  ·  /ai store");
-        info("/ai login 独立登录  ·  /ai logout 退出独立账号  ·  /ai shared 改用当前 Codex 账号");
     }
     public void onInitializeClient(){
-        Body.init();VoiceInput.init();
-        Controls.init();
-        TreeJob.init();Jobs.init();
+        VoiceInput.init();
+        // The vanilla chat screen closes after command dispatch.
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc->{
+            if(openSettings){
+                openSettings=false;
+                if(mc.field_1724!=null && mc.field_1755==null)mc.method_1507(new AgentScreen(null));
+            }
+        });
+        if(CARPET){Body.init();Controls.init();TreeJob.init();Jobs.init();}
         ClientCommandRegistrationCallback.EVENT.register((dispatcher,access)->{
             var root=literal("ai").executes(c->{help();return 1;});
+            root.then(literal("settings").executes(c->{openSettings=true;return 1;}));
             var all=new LinkedHashSet<>(List.of(verbs));all.addAll(Planner.SIMPLE);all.addAll(Planner.POS);all.addAll(Planner.ITEMS);
+            if(!CARPET)all.retainAll(Set.of("login","logout","shared","online","offline","help","clear","memory","forget","ask","stop"));
             for(String verb:all){
                 var child=literal(verb).executes(c->handle(verb,""));
                 if(Planner.verb(verb)||Set.of("plan","run","orchard","cleararea","walk").contains(verb)||verb.equals("here")||verb.equals("ask")||verb.equals("forget")||verb.equals("refresh"))
@@ -96,7 +109,7 @@ public final class Companion implements ClientModInitializer {
             }
             return true;
         });
-        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{VoiceInput.cancel();reset(true);cache=null;});
+        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{openSettings=false;Handoff.clear();VoiceInput.cancel();reset(true);cache=null;});
     }
     private static void reset(boolean forget){
         epoch++;pending=null;
@@ -149,7 +162,13 @@ public final class Companion implements ClientModInitializer {
         VoiceInput.guard(raw);return true;
     }
     private static int handle(String verb,String input){
-        if(!local()){info("仅限本机单人世界，消息未发送。");return 0;}
+        if(verb.equals("ask")&&!input.isBlank()&&AgentBridge.dispatch(input.strip(),voiceTurn&&!approved))return 1;
+        if(verb.equals("stop"))AgentBridge.stop();
+        if(!CARPET&&!Set.of("login","logout","shared","online","offline","help","clear","memory","forget").contains(verb)){
+            if(verb.equals("stop")){reset(false);info("已向伙伴发出停止请求。");return 1;}
+            info("请在伙伴面板创建并选中伙伴，再用 @AI 下达任务。旧版假人命令需要 Carpet。");return 0;
+        }
+        if(!local()&&!Set.of("login","shared","logout","online","offline").contains(verb)){info("仅限本机单人世界，消息未发送。");return 0;}
         String text=input.strip();
         if(verb.equals("ask")){
             if(text.matches("^(?:停止|停下|全部停止|取消任务|停止任务|停|别动|别跟了|停下来)[。！!]*$"))return handle("stop","");
@@ -227,7 +246,7 @@ public final class Companion implements ClientModInitializer {
                 if(verb.equals("dismiss")){reset(false);Jobs.control(game(),"stop");Controls.stop(game());TreeJob.request(game(),"stop");}
                 Body.request(game(),verb);
             }
-            case "offline" -> mode(true);
+            case "offline" -> {AgentBridge.select("local");mode(true);}
             case "online" -> mode(false);
             case "status" -> {
                 info("本地语料 "+LocalBrain.size()+" 条 · "+Codex.mode()+" · "+(active==null?"空闲":"处理中")+" · 记得最近 "+memory.size()+" 轮。");
@@ -240,7 +259,7 @@ public final class Companion implements ClientModInitializer {
             case "stop" -> {reset(false);Jobs.control(game(),"stop");Controls.stop(game());TreeJob.request(game(),"stop");info("已停止当前请求。");}
             case "clear" -> {reset(true);info("已清空本次对话上下文。");}
             case "login","logout","shared" -> {
-                if(offline){info("当前为离线模式。请先 /ai online 再管理账号。");return 0;}
+                if(offline&&!AiModels.route.equals("codex")){info("当前为离线模式。请先 /ai online 再管理账号。");return 0;}
                 if(active!=null){info("请先等待当前请求结束，或用 /ai stop 取消。");return 0;}
                 reset(true);
                 if(verb.equals("login"))info("请在浏览器完成游戏独立登录。不要把密码或验证码发到聊天栏。");
