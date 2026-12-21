@@ -20,10 +20,13 @@ public final class AgentBridge {
     public static boolean active(){return !AiModels.route.equals("numen");}
     static String label(){return switch(AiModels.route){case "numen"->"原版接口";case "codex"->"Codex 登录";default->"本地 Qwen";};}
     static void select(String value){
+        select(value,AiModels.selected());
+    }
+    static boolean select(String value,AiModels.Model model){
         if(!Set.of("local","numen","codex").contains(value))throw new IllegalArgumentException();
         String prev=AiModels.route;AiModels.route=value;
-        if(!AiModels.save(AiModels.selected(),AiModels.backend,AiModels.voice)){AiModels.route=prev;return;}
-        revision++;Handoff.clear();
+        if(!AiModels.save(model,AiModels.backend,AiModels.voice)){AiModels.route=prev;return false;}
+        revision++;Handoff.clear();return true;
     }
     static boolean dispatch(String text,boolean voice){
         var target=SelectedCompanion.resolveTarget();

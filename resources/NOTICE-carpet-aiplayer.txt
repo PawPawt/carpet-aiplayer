@@ -1,4 +1,4 @@
-carpet-aiplayer 3.1.0 / Fabric 1.20.4
+AIPlayer 3.2.0 / Fabric 1.20.4
 Maintained by PawPawt. This is an independent community modification.
 Code in this combined distribution is offered under LGPL-3.0-only, subject to
 the original terms of the included third-party components. See LICENSE_numen,
@@ -16,3 +16,5 @@ support. The upstream reserved UI art and mod icons are excluded and replaced
 by original graphics. The original asset notice is included to document
 provenance and third-party provider logo terms. Provider marks identify their
 respective services. No upstream endorsement is implied.
+
+3.2.0 adapts the workspace layout, chat menu, typography, and model and audio preferences. Desktop fonts are looked up on the client and are not distributed.

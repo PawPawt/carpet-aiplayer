@@ -6,7 +6,7 @@
     "MindMixin",
     "SpeechMixin",
     "RecognitionMixin",
-    "HandoffMixin"
+    "HandoffMixin", "ChatHeaderMixin", "WorkspaceMixin", "SurfaceTypeMixin", "MenuTypeMixin", "WorkspaceTextMixin"
   ],
   "injectors": {
     "defaultRequire": 1

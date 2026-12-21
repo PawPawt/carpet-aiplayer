@@ -1,0 +1,119 @@
+[qa]
+[02:10:34] [main/INFO]: Loading 63 mods:
+- aiplayer 3.2.0
+[02:10:56] [Render thread/INFO]: [STDOUT]: QA offline UUID correct, cancel and stale confirmation suppressed
+[02:10:58] [Render thread/INFO]: [STDOUT]: QA recall name correct
+[02:10:59] [Render thread/INFO]: [STDOUT]: QA SET route local
+[02:11:00] [Render thread/INFO]: [STDOUT]: QA SET route numen
+[02:11:00] [Render thread/INFO]: [STDOUT]: QA SET route numen
+[02:11:00] [Render thread/INFO]: [STDOUT]: QA SET route codex
+[02:11:01] [Render thread/INFO]: [STDOUT]: QA SET route local
+[02:11:01] [Render thread/INFO]: [STDOUT]: QA SET tone 0
+[02:11:01] [Render thread/INFO]: [STDOUT]: QA SET speechRate 120
+[02:11:02] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:11:02] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:11:02] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:11:03] [Render thread/INFO]: [STDOUT]: QA SET audio numen
+[02:11:03] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:11:07] [Render thread/INFO]: [STDOUT]: QA COMPLETE
+[pack]
+[02:12:51] [main/INFO]: Loading 140 mods:
+- aiplayer 3.2.0
+[02:13:22] [Render thread/INFO]: [STDOUT]: QA offline UUID correct, cancel and stale confirmation suppressed
+[02:13:23] [Render thread/INFO]: [STDOUT]: QA recall name correct
+[02:13:25] [Render thread/INFO]: [STDOUT]: QA SET route local
+[02:13:25] [Render thread/INFO]: [STDOUT]: QA SET route numen
+[02:13:25] [Render thread/INFO]: [STDOUT]: QA SET route numen
+[02:13:26] [Render thread/INFO]: [STDOUT]: QA SET route codex
+[02:13:26] [Render thread/INFO]: [STDOUT]: QA SET route local
+[02:13:27] [Render thread/INFO]: [STDOUT]: QA SET tone 0
+[02:13:27] [Render thread/INFO]: [STDOUT]: QA SET speechRate 120
+[02:13:27] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:13:27] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:13:28] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:13:28] [Render thread/INFO]: [STDOUT]: QA SET audio numen
+[02:13:28] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:13:32] [Render thread/INFO]: [STDOUT]: QA COMPLETE
+[minimal]
+[02:14:08] [main/INFO]: Loading 60 mods:
+- aiplayer 3.2.0
+[02:14:13] [Thread-4/INFO]: [STDOUT]: QA TRANSFER resumed at 229376 verified 1048576
+[02:14:14] [Thread-4/INFO]: [STDOUT]: QA TRANSFER corrupt input rejected
+[02:14:30] [Render thread/INFO]: [STDOUT]: QA offline UUID correct, cancel and stale confirmation suppressed
+[02:14:31] [Render thread/INFO]: [STDOUT]: QA recall name correct
+[02:14:32] [Render thread/INFO]: [STDOUT]: QA SET route local
+[02:14:33] [Render thread/INFO]: [STDOUT]: QA SET route numen
+[02:14:33] [Render thread/INFO]: [STDOUT]: QA SET route numen
+[02:14:33] [Render thread/INFO]: [STDOUT]: QA SET route codex
+[02:14:34] [Render thread/INFO]: [STDOUT]: QA SET route local
+[02:14:34] [Render thread/INFO]: [STDOUT]: QA SET tone 0
+[02:14:35] [Render thread/INFO]: [STDOUT]: QA SET speechRate 120
+[02:14:35] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:14:35] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:14:35] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:14:36] [Render thread/INFO]: [STDOUT]: QA SET audio numen
+[02:14:36] [Render thread/INFO]: [STDOUT]: QA SET audio local
+[02:14:40] [Render thread/INFO]: [STDOUT]: QA COMPLETE
+[world]
+[02:10:29] [main/INFO]: Loading 63 mods:
+- aiplayer 3.2.0
+[02:10:41] [AIPlayer QA/INFO]: [STDOUT]: QA MODEL qwen2.5-0.5b cpu 本次使用 CPU reply=你好。
+[02:10:42] [AIPlayer QA/INFO]: [STDOUT]: QA MODEL qwen2.5-0.5b auto CUDA · RTX 5080 · 25/25 层 reply=你好。
+[02:10:49] [AIPlayer QA/INFO]: [STDOUT]: QA MODEL qwen2.5-7b cuda CUDA · RTX 5080 · 29/29 层 reply=你好。
+[02:10:53] [AIPlayer QA/INFO]: [STDOUT]: QA SPEECH 女声一 82438 fallback=false
+[02:10:54] [AIPlayer QA/INFO]: [STDOUT]: QA RECOG 你好，帮我砍树。
+[02:10:56] [AIPlayer QA/INFO]: [STDOUT]: QA SPEECH 女声二 86886 fallback=false
+[02:10:57] [AIPlayer QA/INFO]: [STDOUT]: QA SPEECH 男声一 72412 fallback=false
+[02:10:59] [AIPlayer QA/INFO]: [STDOUT]: QA SPEECH 男声二 93384 fallback=false
+[02:11:00] [AIPlayer QA/INFO]: [STDOUT]: QA SPEECH 系统原声 115266 fallback=false
+[02:11:02] [AIPlayer QA/INFO]: [STDOUT]: QA SPEECH Serena 72960 fallback=false
+[02:11:03] [AIPlayer QA/INFO]: [STDOUT]: QA RECOG 你好，帮我砍树。
+[02:11:03] [Render thread/INFO]: [STDOUT]: QA GOT [Entry[uuid=353265f2-233b-40d1-9ed0-b7bd74dc2ece, name=AIPlayer, creative=false, outside=Outside[why=NONE, reason=], options={minecraft.hostile_mobs=fight}]]
+[02:11:05] [Server thread/INFO]: [STDOUT]: QA BAG (-37.5, 73.0, 55.5) 3 diamond 20.0
+[02:11:05] [Server thread/INFO]: [STDOUT]: QA BAG (-37.5, 73.0, 55.5) 3 diamond 20.0
+[02:11:05] [Server thread/INFO]: [numen-event] 353265f2-233b-40d1-9ed0-b7bd74dc2ece kind=offline
+[02:11:07] [Render thread/INFO]: [STDOUT]: QA OFFLINE [Entry[uuid=353265f2-233b-40d1-9ed0-b7bd74dc2ece, name=AIPlayer, creative=false, outside=Outside[why=OWNER, reason=], options={minecraft.hostile_mobs=fight}]]
+[02:11:07] [Server thread/INFO]: [STDOUT]: QA SERVER ABSENT
+[02:11:08] [Server thread/INFO]: [numen-event] 353265f2-233b-40d1-9ed0-b7bd74dc2ece kind=returned
+[02:11:10] [Render thread/INFO]: [STDOUT]: QA RECALLED [Entry[uuid=353265f2-233b-40d1-9ed0-b7bd74dc2ece, name=AIPlayer, creative=false, outside=Outside[why=NONE, reason=], options={minecraft.hostile_mobs=fight}]]
+[02:11:10] [Server thread/INFO]: [STDOUT]: QA BAG (-37.5, 73.0, 55.5) 3 diamond 20.0
+[02:11:11] [Render thread/INFO]: [STDOUT]: QA CHAT true
+[02:11:16] [Render thread/INFO]: [System] [CHAT] AIPlayer:你好！
+[02:11:31] [Server thread/INFO]: [STDOUT]: QA BAG (-37.5, 73.0, 55.5) 3 diamond 20.0
+[02:11:32] [Render thread/INFO]: [STDOUT]: QA WORLD END
+[extra]
+[02:11:57] [main/INFO]: Loading 63 mods:
+- aiplayer 3.2.0
+[02:12:13] [Render thread/INFO]: [numen-mind#353265f2-233b-40d1-9ed0-b7bd74dc2ece] restored 2 msg(s) of the conversation 25b3cb7f-1a2a-4e8c-bffd-26738be44df4
+[02:12:19] [Render thread/INFO]: [STDOUT]: QA GOT [Entry[uuid=353265f2-233b-40d1-9ed0-b7bd74dc2ece, name=AIPlayer, creative=false, outside=Outside[why=NONE, reason=], options={minecraft.hostile_mobs=fight}]]
+[02:12:20] [Server thread/INFO]: [STDOUT]: QA BAG (-37.5, 73.0, 55.5) 3 diamond 20.0
+[02:12:21] [Server thread/INFO]: [STDOUT]: QA BAG (-37.5, 73.0, 55.5) 3 diamond 20.0
+[02:12:21] [Server thread/INFO]: [numen-event] 353265f2-233b-40d1-9ed0-b7bd74dc2ece kind=offline
+[02:12:22] [Render thread/INFO]: [STDOUT]: QA OFFLINE [Entry[uuid=353265f2-233b-40d1-9ed0-b7bd74dc2ece, name=AIPlayer, creative=false, outside=Outside[why=OWNER, reason=], options={minecraft.hostile_mobs=fight}]]
+[02:12:22] [Server thread/INFO]: [STDOUT]: QA SERVER ABSENT
+[02:12:23] [Server thread/INFO]: [numen-event] 353265f2-233b-40d1-9ed0-b7bd74dc2ece kind=returned
+[02:12:25] [Render thread/INFO]: [STDOUT]: QA RECALLED [Entry[uuid=353265f2-233b-40d1-9ed0-b7bd74dc2ece, name=AIPlayer, creative=false, outside=Outside[why=NONE, reason=], options={minecraft.hostile_mobs=fight}]]
+[02:12:25] [Server thread/INFO]: [STDOUT]: QA BAG (-37.5, 73.0, 55.5) 3 diamond 20.0
+[02:12:27] [Render thread/INFO]: [STDOUT]: QA CHAT true
+[02:12:33] [Render thread/INFO]: [System] [CHAT] AIPlayer:你好！
+[02:12:36] [Server thread/INFO]: [STDOUT]: QA BAG (-37.5, 73.0, 55.5) 3 diamond 20.0
+[02:12:37] [Render thread/INFO]: [STDOUT]: QA /ai settings com.dwinovo.numen.api.client.screen.NumenScreen@204336bb
+[02:12:38] [Render thread/INFO]: [STDOUT]: QA LOCAL VOICE true
+[02:12:39] [Render thread/INFO]: [System] [CHAT] [AI] 无法使用 Carpet 的 /player，请检查 commandPlayer 规则。聊天不受影响。
+[02:12:48] [Server thread/INFO]: [STDOUT]: QA CARPET BOT false
+[02:12:50] [Server thread/INFO]: [STDOUT]: QA CARPET AFTER DISMISS false
+[02:12:50] [Render thread/INFO]: [STDOUT]: QA LUA true
+[02:12:50] [Render thread/INFO]: [numen-dispatch#353265f2-233b-40d1-9ed0-b7bd74dc2ece] result id=call_16dfc4e06143498b8731bfe05b39c974 Lua → ok, 68 chars
+[02:12:50] [Render thread/INFO]: [System] [CHAT] AIPlayer:做好了，成品已经放进我的背包。
+[02:13:06] [Server thread/INFO]: [STDOUT]: QA INVENTORY 3 diamond
+[02:13:06] [Server thread/INFO]: [STDOUT]: QA INVENTORY 4 stick
+[02:13:07] [Render thread/INFO]: [STDOUT]: QA EXTRA END
+[carpetcheck]
+[02:13:18] [main/INFO]: Loading 63 mods:
+- aiplayer 3.2.0
+[02:13:37] [Render thread/INFO]: [System] [CHAT] [AI] 正在召唤 MC_GPT…
+[02:13:38] [Render thread/INFO]: [System] [CHAT] [AI] MC_GPT 已上线。可说 @AI 前进3格 或 @AI 跟着我。/ai dismiss 让它下线。
+[02:13:59] [Server thread/INFO]: [STDOUT]: QA CARPET BOT true
+[02:13:59] [Render thread/INFO]: [System] [CHAT] [AI] 已让 MC_GPT 下线，仍可私聊。
+[02:14:00] [Server thread/INFO]: [STDOUT]: QA CARPET AFTER DISMISS false
+[02:14:01] [Render thread/INFO]: [STDOUT]: QA EXTRA END

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "aiplayer",
-  "version": "3.1.0",
-  "name": "carpet-aiplayer",
+  "version": "3.2.0",
+  "name": "AIPlayer",
   "description": "中文 AI 伙伴 · Lua 任务与自动制作 · 本地 Qwen / Codex 登录 / 自选模型接口 · 中文语音",
   "authors": [
     "PawPawt"

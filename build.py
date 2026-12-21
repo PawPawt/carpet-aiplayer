@@ -26,7 +26,7 @@ for lib in meta['libraries']:
     jar=opt.mc/'libraries'/group.replace('.','/')/artifact/version/f'{artifact}-{version}.jar'
     if jar.is_file(): cp.append(jar)
 opt.output_dir.mkdir(parents=True,exist_ok=True)
-target=opt.output_dir/'carpet-aiplayer-1.20.4-3.1.0.jar'
+target=opt.output_dir/'carpet-aiplayer-1.20.4-3.2.0.jar'
 with tempfile.TemporaryDirectory(prefix='companion-') as d:
     tmp=Path(d)
     with zipfile.ZipFile(next((inst/'mods').glob('fabric-api-*.jar'))) as z:
@@ -49,6 +49,9 @@ with tempfile.TemporaryDirectory(prefix='companion-') as d:
                         name=item.filename
                         if item.is_dir() or name in {plugin,'fabric.mod.json','META-INF/MANIFEST.MF',
                                 'com/dwinovo/numen/api/platform/FabricPlatformHelper.class'}:continue
+                        if name.startswith('com/dwinovo/numen/api/client/') and name.endswith('.class'):
+                            outer=name[:-6].split('$',1)[0]
+                            if (src/'src'/(outer+'.java')).is_file(): continue
                         if archive is content:
                             if name=='pack.mcmeta':continue
                             if name.startswith('numen/'):name='bundled-minecraft/'+name

@@ -80,7 +80,7 @@ public final class Companion implements ClientModInitializer {
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc->{
             if(openSettings){
                 openSettings=false;
-                if(mc.field_1724!=null && mc.field_1755==null)mc.method_1507(new AgentScreen(null));
+                if(mc.field_1724!=null && mc.field_1755==null)com.dwinovo.numen.api.client.screen.NumenScreen.openSettings();
             }
         });
         if(CARPET){Body.init();Controls.init();TreeJob.init();Jobs.init();}
@@ -161,7 +161,8 @@ public final class Companion implements ClientModInitializer {
         if(!voiceTurn||approved)return false;
         VoiceInput.guard(raw);return true;
     }
-    private static int handle(String verb,String input){
+    static boolean requestBusy(){return active!=null;}
+    static int handle(String verb,String input){
         if(verb.equals("ask")&&!input.isBlank()&&AgentBridge.dispatch(input.strip(),voiceTurn&&!approved))return 1;
         if(verb.equals("stop"))AgentBridge.stop();
         if(!CARPET&&!Set.of("login","logout","shared","online","offline","help","clear","memory","forget").contains(verb)){
