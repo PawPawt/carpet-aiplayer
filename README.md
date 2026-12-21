@@ -1,5 +1,13 @@
 # AIPlayer
 
+## 模型切换确认修订版
+
+[下载 3.2.0+confirm.1](downloads/carpet-aiplayer-1.20.4-3.2.0%2Bconfirm.1.jar?raw=1) · [聊天窗口](docs/model-confirmation/Chat.png) · [暗色设置](docs/model-confirmation/Dark.png) · [下载确认](docs/model-confirmation/Download.png)
+
+从聊天顶部、设置和 Mod Menu 切换到联网来源时，先核对当前模型和目标，再点击蓝色的「确认切换」。取消、按 Esc 或点击对话框外部均保留当前模型。已安装的本地模型可直接选择。请移走旧 JAR 后再安装本版。
+
+上述交互在隔离的 Minecraft 1.20.4 客户端中通过测试。未调用在线模型。下方是基础版说明。
+
 在 Minecraft Java 1.20.4 里，用中文或语音给伙伴下达任务。伙伴能用 Lua 查询背包和附近容器，按配方取料、捡掉落物、合成，再把成品交给你。
 
 **[下载 3.2.0 · Fabric JAR](https://github.com/PawPawt/carpet-aiplayer/raw/refs/heads/main/downloads/carpet-aiplayer-1.20.4-3.2.0.jar)**　[使用说明](使用说明.md)　[游戏实测与截图](docs/tests-3.2.0/)　[构建源码](BUILD.md)　[SHA-256](SHA256SUMS)

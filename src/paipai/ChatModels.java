@@ -15,7 +15,7 @@ import com.dwinovo.numen.api.network.payload.SummonRequestPayload;
 import com.dwinovo.numen.api.entity.SummonSetup;
 
 public final class ChatModels {
-    public interface Host {
+    public interface Host extends ModelConfirmation.Host {
         void aiplayer$menu(List<PopupMenu.Item> choices,int x,int y);
         void aiplayer$settings(String page);
         boolean aiplayer$memory();
@@ -94,14 +94,11 @@ public final class ChatModels {
         if(!menu.isEmpty())menu.add(PopupMenu.SEPARATOR);
         for(String route:List.of("codex","numen")){
             String name=PlayerPreferences.label(route);
-            menu.add(PopupMenu.Item.choice(name,AiModels.route.equals(route),()->{
+            menu.add(PopupMenu.Item.choice(AiModels.route.equals(route)?name:name+"  …",AiModels.route.equals(route),()->{
                 if(AiModels.route.equals(route))return;
-                host.aiplayer$menu(List.of(
-                    new PopupMenu.Item("plug","将联网发送对话和游戏信息",false,()->{}),
-                    new PopupMenu.Item("q","可能产生费用",false,()->{}),
-                    new PopupMenu.Item("check","确认切换至"+name,false,()->{
-                        if(!PlayerPreferences.switchTo(route,AiModels.selected()))host.aiplayer$settings("ai-model");
-                    }),new PopupMenu.Item("x","取消",false,()->{})),x,y);
+                ModelConfirmation.change(route,()->{
+                    if(!PlayerPreferences.switchTo(route,AiModels.selected()))host.aiplayer$settings("ai-model");
+                });
             }));
         }
         menu.add(PopupMenu.SEPARATOR);
