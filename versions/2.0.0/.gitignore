@@ -1,0 +1,17 @@
+/build/
+*.jar
+*.class
+*.pending
+*.dll
+*.exe
+*.gguf
+*.onnx
+*.bin
+*.wav
+__pycache__/
+*.pyc
+.env
+/config/
+/logs/
+/saves/
+/account/
