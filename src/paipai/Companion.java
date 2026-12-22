@@ -67,7 +67,6 @@ public final class Companion implements ClientModInitializer {
         VoiceInput.init();
         // The vanilla chat screen closes after command dispatch.
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc->{
-            TaskMemory.tick(mc);
             if(openSettings){
                 openSettings=false;
                 if(mc.field_1724!=null && mc.field_1755==null)com.dwinovo.numen.api.client.screen.NumenScreen.openSettings();
@@ -98,7 +97,8 @@ public final class Companion implements ClientModInitializer {
             }
             return true;
         });
-        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{TaskMemory.leave();openSettings=false;VoiceInput.cancel();reset(true);cache=null;});
+        ClientPlayConnectionEvents.JOIN.register((handler,sender,mc)->AgentBridge.join());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{AgentBridge.leave();openSettings=false;VoiceInput.cancel();reset(true);cache=null;});
     }
     private static void reset(boolean forget){
         epoch++;

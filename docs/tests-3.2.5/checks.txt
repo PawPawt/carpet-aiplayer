@@ -1,0 +1,62 @@
+AIPlayer 3.2.5 / 1.20.4 / Fabric / local Qwen2.5 7B CUDA
+
+stop
+e547eac940ac6ec684c5b38c9a24afa5adb0b4aca459c79dbc5252b75eeb0b66
+New Lua calls: 1  pending files (including legacy): 0
+14:13:48 SEND workspace 52 从旁边箱子取出4个铁锭到你自己背包，等20秒后再从箱子取2个金锭。最后你身上要有4铁2金，不要交给别人。
+14:14:05 EXIT mid-task bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:14:05 PASS failures=0
+
+oldpending
+e547eac940ac6ec684c5b38c9a24afa5adb0b4aca459c79dbc5252b75eeb0b66
+New Lua calls: 0  pending files (including legacy): 1
+14:13:30 REOPEN tree no chat
+14:13:35 OBSERVE 100 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:13:40 OBSERVE 200 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:13:45 OBSERVE 300 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:13:50 OBSERVE 400 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:13:55 OBSERVE 500 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:14:00 OBSERVE 600 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:14:04 PASS stay idle rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[] wasBusy=false
+14:14:04 PASS failures=0
+
+stopped
+e547eac940ac6ec684c5b38c9a24afa5adb0b4aca459c79dbc5252b75eeb0b66
+New Lua calls: 0  pending files (including legacy): 0
+14:14:35 REOPEN no chat
+14:14:40 OBSERVE 100 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:14:44 OBSERVE 200 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:14:50 OBSERVE 300 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:14:54 OBSERVE 400 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:14:59 OBSERVE 500 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:15:05 OBSERVE 600 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:15:08 PASS stay idle bot=4/0 chest=3/5 apples=0 sticks=0 ground=[] wasBusy=false
+14:15:08 PASS failures=0
+
+idle
+668d1b233fe03fa1c864b5f593898584dbdbb2f2987cbadc10bacdec079cb812
+New Lua calls: 0  pending files (including legacy): 1
+14:15:41 REOPEN tree no chat
+14:15:46 OBSERVE 100 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:15:51 OBSERVE 200 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:15:56 OBSERVE 300 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:16:01 OBSERVE 400 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:16:06 OBSERVE 500 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:16:11 OBSERVE 600 busy=false rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:16:15 PASS stay idle rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[] wasBusy=false
+14:16:15 PASS failures=0
+
+after
+668d1b233fe03fa1c864b5f593898584dbdbb2f2987cbadc10bacdec079cb812
+New Lua calls: 0  pending files (including legacy): 0
+14:15:41 REOPEN no chat
+14:15:46 OBSERVE 100 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:15:51 OBSERVE 200 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:15:56 OBSERVE 300 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:16:01 OBSERVE 400 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:16:06 OBSERVE 500 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:16:11 OBSERVE 600 busy=false bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+14:16:15 PASS stay idle bot=4/0 chest=3/5 apples=0 sticks=0 ground=[] wasBusy=false
+14:16:15 PASS failures=0
+
+Only CRLF to LF: fabric.mod.json, NOTICE-carpet-aiplayer.txt

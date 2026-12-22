@@ -1,4 +1,4 @@
-# 从源码构建 3.2.4
+# 从源码构建 3.2.5
 
 构建脚本使用 Windows 本机已经启动过的 Fabric 1.20.4 独立实例。脚本不会下载游戏、模组或模型。需要 Python 3.10 或更高版本和完整 JDK，Java 编译目标为 17。
 
@@ -17,7 +17,7 @@
 python build.py --mc "<Minecraft 根目录>" --instance "<实例名>" --jdk "<JDK 根目录>" --upstream "<原版 Numen JAR 路径>"
 ```
 
-生成文件为 `build/carpet-aiplayer-1.20.4-3.2.4.jar`，可用 `--output-dir` 指定其他目录。无需把 Numen 安装到游戏里。脚本不下载游戏和权重。
+生成文件为 `build/carpet-aiplayer-1.20.4-3.2.5.jar`，可用 `--output-dir` 指定其他目录。无需把 Numen 安装到游戏里。脚本不下载游戏和权重。
 
 ## 对应源代码
 

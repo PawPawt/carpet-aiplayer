@@ -1,0 +1,8 @@
+14:06:14 SEND workspace 18 把旁边这棵金合欢树砍掉，捡齐掉落物，把原木都放进箱子，然后在原地补种，等树长大再砍，一直循环。
+14:06:14 STATE 1 standing=4 saplings(box/bot)=5/0 diamonds=5 control=true rounds=0 grown=0 expected=4 chest=0 held=0 planted=false ground=[]
+14:06:30 STATE 310 standing=3 saplings(box/bot)=5/0 diamonds=5 control=true rounds=0 grown=0 expected=4 chest=0 held=0 planted=false ground=[1 acacia_log]
+14:06:30 STATE 320 standing=3 saplings(box/bot)=5/0 diamonds=5 control=true rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:07:04 EXIT busy=true harvested=false standing=3 saplings(box/bot)=5/0 diamonds=5 control=true rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+pending records at exit: 1
+goal: 把旁边这棵金合欢树砍掉，捡齐掉落物，把原木都放进箱子，然后在原地补种，等树长大再砍，一直循环。
+new Lua calls: 6  successful tool receipts: 0  failed tool receipts: 6

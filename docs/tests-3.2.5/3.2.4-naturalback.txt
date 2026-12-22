@@ -1,0 +1,6 @@
+14:09:14 REOPEN tree no chat
+14:09:14 STATE 1 standing=4 saplings(box/bot)=5/0 diamonds=5 control=true rounds=0 grown=0 expected=4 chest=0 held=0 planted=false ground=[]
+14:11:54 MISS busy=true standing=4 saplings(box/bot)=5/0 diamonds=5 control=true rounds=0 grown=0 expected=4 chest=0 held=0 planted=false ground=[]
+pending records at exit: 1
+goal: 砍树，种上，不断重复这个过程，记得捡齐掉落物，把原木放进箱子里，你可以去潜行来连锁砍树。
+new Lua calls: 10  successful tool receipts: 0  failed tool receipts: 9

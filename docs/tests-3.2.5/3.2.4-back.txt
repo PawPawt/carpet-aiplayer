@@ -1,0 +1,6 @@
+14:07:37 REOPEN tree no chat
+14:07:37 STATE 1 standing=3 saplings(box/bot)=5/0 diamonds=5 control=true rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+14:10:17 MISS busy=true standing=3 saplings(box/bot)=5/0 diamonds=5 control=true rounds=0 grown=0 expected=4 chest=0 held=1 planted=false ground=[]
+pending records at exit: 1
+goal: 把旁边这棵金合欢树砍掉，捡齐掉落物，把原木都放进箱子，然后在原地补种，等树长大再砍，一直循环。
+new Lua calls: 10  successful tool receipts: 0  failed tool receipts: 10

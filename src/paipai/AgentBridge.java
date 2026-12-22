@@ -17,6 +17,16 @@ public final class AgentBridge {
     private static final Gson JSON=new GsonBuilder().disableHtmlEscaping().create();
     private static final ExecutorService TASKS=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"Numen model");t.setDaemon(true);return t;});
     private static volatile int revision;
+    private static final Set<CancelToken> inFlight=ConcurrentHashMap.newKeySet();
+    private static volatile boolean disconnected;
+    static void join(){disconnected=false;}
+    static void leave(){
+        disconnected=true;
+        revision++;
+        OpenTasks.leave();
+        for(var token:List.copyOf(inFlight))token.cancel();
+        inFlight.clear();
+    }
     public static boolean active(){return !AiModels.route.equals("numen");}
     static String label(){return switch(AiModels.route){case "numen"->"原版接口";case "codex"->"Codex 登录";default->"本地 Qwen";};}
     static void select(String value){
@@ -39,7 +49,7 @@ public final class AgentBridge {
         if(!Conversations.instance().say(target,text))Companion.info("伙伴当前没有接收任务，请在伙伴面板检查控制权。");
         return true;
     }
-    public static void cancel(UUID id){TaskMemory.erase(id);}
+    public static void cancel(UUID id){OpenTasks.clear(id);}
     static void stop(){
         var target=SelectedCompanion.resolveTarget();
         if(target!=null){
@@ -196,20 +206,30 @@ public final class AgentBridge {
         final CancelToken token;
         NativeReply(OpenTasks.Frame f,Consumer<ModelOutcome> d,CancelToken c){frame=f;done=d;token=c;}
         public void accept(ModelOutcome result){
-            if(!token.isCancelled())frame.finish(result);
-            done.accept(result);
+            if(!token.isCancelled()&&!disconnected){
+                frame.finish(result);
+                done.accept(result);
+            }
         }
     }
     public static boolean wrapped(Consumer<ModelOutcome> sink){return sink instanceof NativeReply;}
     public static void route(com.dwinovo.numen.api.mind.LlmMind mind,com.dwinovo.numen.api.library.EntryId provider,
             UUID id,ModelRequest req,CancelToken cancel,Consumer<ModelPort.Delta> delta,Consumer<ModelOutcome> done){
         if(cancel.isCancelled())return;
+        if(disconnected){cancel.cancel();return;}
+        inFlight.add(cancel);
+        cancel.onCancel(()->inFlight.remove(cancel));
+        if(disconnected||cancel.isCancelled()){cancel.cancel();inFlight.remove(cancel);return;}
+        Consumer<ModelOutcome> finish=result->{
+            inFlight.remove(cancel);
+            if(!cancel.isCancelled()&&!disconnected)done.accept(result);
+        };
         var f=OpenTasks.prepare(id,req);
         if(!active()){
-            mind.ask(provider,id,f.request(),cancel,delta,new NativeReply(f,done,cancel));
+            mind.ask(provider,id,f.request(),cancel,delta,new NativeReply(f,finish,cancel));
             return;
         }
-        ask(f,cancel,delta,done);
+        ask(f,cancel,delta,finish);
     }
     private static String input(OpenTasks.Frame frame,boolean cloud)throws Exception{
         var req=frame.request();
@@ -218,7 +238,6 @@ public final class AgentBridge {
         var data=JsonParser.parseString(raw).getAsJsonObject();
         if(frame.goal()!=null){
             data.addProperty("currentTask",frame.goal().question);
-            if(frame.resumed())data.addProperty("resume",OpenTasks.resumeInfo(frame.goal()));
         }
         if(!cloud){
             // The game provides long tool schemas. Keep the actual most recent receipts in context.
@@ -236,7 +255,6 @@ public final class AgentBridge {
             data.add("live",scene);
             OpenTasks.capture(frame,scene);
 
-            if(frame.opening()&&frame.goal().before!=null)data.add("beforeTask",frame.goal().before);
         }
         if(frame.goal()!=null)data.addProperty("currentTask",frame.goal().question);
         if(!cloud)data.addProperty("next",frame.start()?"游戏指令输出 LUA 和最短的调用。直接使用 live 中的坐标与数量。纯对话才用 SAY。":"按原任务和最新现场判断。完成就 SAY 汇报，未完成继续写 LUA，错误要修复。");
@@ -247,26 +265,11 @@ public final class AgentBridge {
         """;
     // Disambiguate the pronouns in translated instructions. The model still writes every action.
     private static final String RECIPIENT="You are an assistant in a game. The human player is talking to you. Does the request explicitly ask you to give items to the human player? Output only YES or NO. Taking for yourself is NO.";
-    private static final String RESUME="""
-        Continue an interrupted Minecraft task. Compare the inventory changes to the requested final result. Return only the remaining instructions in English.
-        Items already obtained must NOT be requested again. Do not output the original full request. If every condition is met say DONE.
-        """;
     private static String localInput(OpenTasks.Frame f,JsonObject ctx)throws Exception{
         var g=f.goal();
         if(g==null)return JSON.toJson(ctx);
         if(g.english==null||g.english.isBlank()){
             g.english=LocalModel.run(TRANSLATE.strip(),g.question,384).strip();
-            OpenTasks.remember(f);
-        }
-        if(f.opening()){
-            // A dispatched script is only a proposal. Its source is never evidence of completed work.
-            String observed=g.receipt;
-            String reduced=LocalModel.run(RESUME,"Original request: "+g.english+"\nObserved changes on your character since starting: "+
-                LiveScene.delta(g.before,ctx.getAsJsonObject("live"))+
-                (observed.isBlank()?"":"\nPrior observation: "+observed)+
-                "\nRemaining instructions only:",512).strip();
-            if(reduced.isBlank())throw new IllegalStateException("没有收到剩余任务，保留进度以便恢复。");
-            return reduced;
         }
         return g.english;
     }
@@ -288,7 +291,7 @@ public final class AgentBridge {
                     var context=JsonParser.parseString(input).getAsJsonObject();
                     scene=context.getAsJsonObject("live");
                     var goal=frame.goal();
-                    if(goal!=null&&!frame.opening()&&goal.returned>0&&goal.issued==goal.returned&&goal.terminal&&goal.ok){
+                    if(goal!=null&&goal.returned>0&&goal.issued==goal.returned&&goal.terminal&&goal.ok){
                         // A successful tool result may precede pickup. Observe without changing the game.
                         if(scene!=null&&goal.before!=null&&goal.before.getAsJsonObject("self").get("inventory")
                                 .equals(scene.getAsJsonObject("self").get("inventory"))){
@@ -305,8 +308,7 @@ public final class AgentBridge {
                         turn=new AssistantTurn("脚本运行结束。"+changes+"\n"+clip(goal.receipt,280),List.of(),null);
                     }else{
                         input=localInput(frame,context);
-                        if(frame.opening()&&input.equals("DONE"))turn=new AssistantTurn("模型核对后判断已完成。"+LiveScene.delta(goal.before,scene),List.of(),null);
-                        if(goal!=null&&!frame.opening()&&goal.returned>0&&goal.issued==goal.returned){
+                        if(goal!=null&&goal.returned>0&&goal.issued==goal.returned){
                             input+="\nChanges since task began: "+LiveScene.delta(goal.before,scene)+"\nPrevious step: "+goal.last+"\nTool observation: "+goal.receipt+
                                 "\nCurrent world: "+scene+"\nOnly do the outstanding work. Correct any API error.";
                         }
@@ -333,7 +335,7 @@ public final class AgentBridge {
                 while(turn==null){
                     if(epoch!=revision||cancel.isCancelled()||Thread.currentThread().isInterrupted())throw new InterruptedException();
                     String raw=cloud?Codex.generate(input,dedicated,system,true):LocalModel.run(system,input,compact?1300:1600);
-                    if(raw.isBlank())throw new IllegalStateException("模型没有返回内容，进度已保留。");
+                    if(raw.isBlank())throw new IllegalStateException("模型没有返回内容，请重新发送任务。");
                     try{turn=compact||cloud?parse(raw,req):localTurn(raw,req,scene);}
                     catch(RuntimeException ex){
                         if(!invalid.add(raw)||system.length()>FORMAT.length()+2400)
@@ -341,7 +343,7 @@ public final class AgentBridge {
                         system+="\n上次输出无效，请按实际工具签名重新编写。"+clip(ex.getMessage(),250)+"\n无效输出："+clip(raw,650);
                     }
                 }
-                if(epoch!=revision||cancel.isCancelled())return;
+                if(epoch!=revision||cancel.isCancelled()){cancel.cancel();return;}
                 var result=new ModelOutcome.Answered(turn.withOrigin(endpoint().origin()),Usage.ZERO);
                 frame.finish(result);
                 if(!turn.content().isEmpty())delta.accept(new ModelPort.Delta(turn.content(),""));
