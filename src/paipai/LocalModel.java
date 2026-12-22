@@ -58,15 +58,6 @@ final class LocalModel {
         },"MC_GPT backend check");
         thread.setDaemon(true);thread.start();
     }
-    static String plan(String text)throws InterruptedException{
-        String prompt="你负责把Minecraft中文任务转成脚本。只输出英文动作+物品ID+阿拉伯数字，禁止解释，多个步骤用分号隔开。物品ID不要带minecraft:。需要成品交货使用order，单纯合成craft，挖矿mine，种植plant，收割harvest，取出withdraw，存入deposit，烧制smelt，整理箱子sort，移动go X Y Z。不能处理就输出NONE。例子：弄些木棍给我 -> order stick 4；我需要两把铁斧 -> order iron_axe 2；先挖两个铁矿，再存入箱子 -> mine iron_ore 2;deposit raw_iron 2；做两座传送木碑 -> order waystones:waystone 2。";
-        String generated=run(prompt,text,Math.max(256,Math.min(4096,96+text.length()*4)));
-        if(generated.isEmpty())return "";
-        var plan=Planner.read(generated,true);
-        if(plan.isEmpty())return "";
-        for(var s:plan)if(Planner.ITEMS.contains(s.op())&&Storage.filter(s.item())==null)return "";
-        return Planner.show(plan);
-    }
     static String chat(String text,List<String> history)throws InterruptedException{
         String recent=String.join("。",history).replace("<|","").replace("|>","");
         if(recent.length()>530)recent=recent.substring(recent.length()-530);
@@ -118,7 +109,7 @@ final class LocalModel {
                 var device=DEVICE.matcher(diagnostics);var layers=OFFLOAD.matcher(diagnostics);
                 if(device.find()&&layers.find())msg="CUDA · "+device.group(1).replace("NVIDIA GeForce ","")+" · "+layers.group(1)+"/"+layers.group(2)+" 层";
             }
-            String result=Files.readString(output).split("<\\|im_end\\|>|\\[end of text\\]",2)[0].strip().replaceAll("[\\p{Cc}\\p{Cf}§]+"," ").strip();
+            String result=Files.readString(output).split("<\\|im_end\\|>|\\[end of text\\]",2)[0].strip().replaceAll("[\\p{Cc}\\p{Cf}§&&[^\\n\\t]]+"," ").strip();
             return new Result(result,msg);
         }catch(IOException e){return null;}
         finally{

@@ -1,0 +1,15 @@
+sha256 fab50d1d8762fd2f112758fcff89f4687d0ffa3eaa8ae0f93f14c3ccc9a256c2
+JOURNAL local write=ok reload=ok stop=ok
+JOURNAL codex write=ok reload=ok stop=ok
+JOURNAL numen write=ok reload=ok stop=ok
+OWNER_ALLOW 8
+SEND workspace 52 从旁边箱子取出4个铁锭到你自己背包，等20秒后再从箱子取2个金锭。最后你身上要有4铁2金，不要交给别人。
+EXIT mid-task bot=4/0 chest=3/5 apples=0 sticks=0 ground=[]
+PASS failures=0
+pending 1
+
+2 Lua
+local chest={pos={x=-53,y=116,z=73},items={["minecraft:iron_ingot"]=7,["minecraft:gold_ingot"]=5,["minecraft:diamond"]=5}}
+minecraft.take({x=chest.pos.x,y=chest.pos.y,z=chest.pos.z},"minecraft:iron_ingot",4)
+minecraft.wait(20)
+minecraft.take({x=chest.pos.x,y=chest.pos.y,z=chest.pos.z},"minecraft:gold_ingot",2)

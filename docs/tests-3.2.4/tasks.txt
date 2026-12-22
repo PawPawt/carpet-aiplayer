@@ -1,0 +1,48 @@
+sha256 fab50d1d8762fd2f112758fcff89f4687d0ffa3eaa8ae0f93f14c3ccc9a256c2
+JOURNAL local write=ok reload=ok stop=ok
+JOURNAL codex write=ok reload=ok stop=ok
+JOURNAL numen write=ok reload=ok stop=ok
+OWNER_ALLOW 8
+SEND workspace 4 给我从箱子里捎三块铁锭过来
+SETTLE 1 ownerIron=3 chestIron=4 ground=[]
+SETTLE 21 ownerIron=3 chestIron=4 ground=[]
+SETTLE 41 ownerIron=3 chestIron=4 ground=[]
+SETTLE 61 ownerIron=3 chestIron=4 ground=[]
+SETTLE 81 ownerIron=3 chestIron=4 ground=[]
+PASS workspace 4 ownerIron=3 chestIron=4 ground=[]
+OWNER_ALLOW 8
+SEND workspace 54 把箱子里的苹果拿一半放你背包里，顺便把箱子里的木棍全部拿出来。
+PASS workspace 54 bot=0/0 chest=0/0 apples=5 sticks=4 ground=[]
+OWNER_ALLOW 8
+SEND workspace 50 看一下旁边箱子里有几个金锭，从这个箱子里取出同样数量的铁锭，留在你自己的背包里。别取金锭。
+PASS workspace 50 bot=3/0 chest=8/3 apples=0 sticks=0 ground=[]
+OWNER_ALLOW 8
+SEND workspace 51 看一下旁边箱子里有几个金锭，从这个箱子里取出同样数量的铁锭，留在你自己的背包里。别取金锭。
+PASS workspace 51 bot=7/0 chest=4/7 apples=0 sticks=0 ground=[]
+FINISH 4/4
+PASS failures=0
+pending 0
+
+2 Lua
+local chest={pos={x=-53,y=116,z=73},items={["minecraft:iron_ingot"]=7,["minecraft:diamond"]=5}}
+minecraft.take({x=chest.pos.x,y=chest.pos.y,z=chest.pos.z},"minecraft:iron_ingot",3)
+minecraft.give(minecraft.owner(),"minecraft:iron_ingot",3)
+3 {"success":true,"message":"ok · 4 calls · 1 s\nstderr:\nline 2 minecraft.take: chest at -53,116,73: took 3 iron_ingot\nline 3 minecraft.walk: arrived within 2 blocks of -61,116,71, standing at -59,116,72.\nline 3 minecraft.drop: dropped 3x iron_ingot"}
+7 Lua
+local chest={pos={x=-53,y=116,z=73},items={["minecraft:apple"]=10,["minecraft:stick"]=4,["minecraft:diamond"]=5}}
+local apples = chest.items["minecraft:apple"] / 2
+local sticks = chest.items["minecraft:stick"]
+
+minecraft.take({x=chest.pos.x,y=chest.pos.y,z=chest.pos.z},"minecraft:apple",apples)
+minecraft.take({x=chest.pos.x,y=chest.pos.y,z=chest.pos.z},"minecraft:stick",sticks)
+8 {"success":true,"message":"ok · 2 calls · 0 s\nstderr:\nline 5 minecraft.take: chest at -53,116,73: took 5 apple\nline 6 minecraft.take: chest at -53,116,73: took 4 stick"}
+11 Lua
+local chest={pos={x=-53,y=116,z=73},items={["minecraft:iron_ingot"]=11,["minecraft:gold_ingot"]=3,["minecraft:diamond"]=5}}
+local gold_ingots = chest.items["minecraft:gold_ingot"]
+minecraft.take(chest.pos,"minecraft:iron_ingot",gold_ingots)
+12 {"success":true,"message":"ok · 1 call · 0 s\nstderr:\nline 3 minecraft.take: chest at -53,116,73: took 3 iron_ingot"}
+15 Lua
+local chest={pos={x=-53,y=116,z=73},items={["minecraft:iron_ingot"]=11,["minecraft:gold_ingot"]=7,["minecraft:diamond"]=5}}
+local gold_ingots = chest.items["minecraft:gold_ingot"]
+minecraft.take(chest.pos,"minecraft:iron_ingot",gold_ingots)
+16 {"success":true,"message":"ok · 1 call · 0 s\nstderr:\nline 3 minecraft.take: chest at -53,116,73: took 7 iron_ingot"}

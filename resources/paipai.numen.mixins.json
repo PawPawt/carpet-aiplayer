@@ -3,11 +3,11 @@
   "package": "paipai.bridge",
   "compatibilityLevel": "JAVA_17",
   "client": [
-    "OwnerPermissionsMixin", "ForestInterruptMixin", "TreeDigMixin",
+    "OwnerPermissionsMixin", "CancelMixin",
     "MindMixin",
     "SpeechMixin",
     "RecognitionMixin",
-    "HandoffMixin", "ChatHeaderMixin", "WorkspaceMixin", "SurfaceTypeMixin", "MenuTypeMixin", "WorkspaceTextMixin"
+    "ChatHeaderMixin", "WorkspaceMixin", "SurfaceTypeMixin", "MenuTypeMixin", "WorkspaceTextMixin"
   ],
   "injectors": {
     "defaultRequire": 1

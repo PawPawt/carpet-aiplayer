@@ -18,6 +18,8 @@ abstract class MindMixin {
  private void model(EntryId provider,CallbackInfoReturnable<LlmEndpoint> c){if(AgentBridge.active())c.setReturnValue(AgentBridge.endpoint());}
  @Inject(method="ask",at=@At("HEAD"),cancellable=true)
  private void route(EntryId provider,UUID id,ModelRequest req,CancelToken cancel,Consumer<ModelPort.Delta> delta,Consumer<ModelOutcome> done,CallbackInfo c){
-    if(AgentBridge.active()){c.cancel();AgentBridge.ask(id,req,cancel,delta,done);}
+    if(!AgentBridge.wrapped(done)){
+       c.cancel();AgentBridge.route((LlmMind)(Object)this,provider,id,req,cancel,delta,done);
+    }
  }
 }

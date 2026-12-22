@@ -1,0 +1,20 @@
+sha256 fab50d1d8762fd2f112758fcff89f4687d0ffa3eaa8ae0f93f14c3ccc9a256c2
+JOURNAL local write=ok reload=ok stop=ok
+JOURNAL codex write=ok reload=ok stop=ok
+JOURNAL numen write=ok reload=ok stop=ok
+REOPEN no chat
+PASS reopen 53 bot=4/2 chest=3/3 apples=0 sticks=0 ground=[]
+FINISH 1/1
+PASS failures=0
+pending 0
+
+2 Lua
+local chest={pos={x=-53,y=116,z=73},items={["minecraft:iron_ingot"]=7,["minecraft:gold_ingot"]=5,["minecraft:diamond"]=5}}
+minecraft.take({x=chest.pos.x,y=chest.pos.y,z=chest.pos.z},"minecraft:iron_ingot",4)
+minecraft.wait(20)
+minecraft.take({x=chest.pos.x,y=chest.pos.y,z=chest.pos.z},"minecraft:gold_ingot",2)
+4 Lua
+local chest={pos={x=-53,y=116,z=73},items={["minecraft:iron_ingot"]=3,["minecraft:gold_ingot"]=5,["minecraft:diamond"]=5}}
+minecraft.wait(20)
+minecraft.take(chest.pos,"minecraft:gold_ingot",2)
+5 {"success":true,"message":"ok · 2 calls · 20 s\nstderr:\nline 2 minecraft.wait: waited 20.0s\nline 3 minecraft.take: chest at -53,116,73: took 2 gold_ingot"}
