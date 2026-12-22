@@ -78,6 +78,7 @@ public final class Companion implements ClientModInitializer {
         VoiceInput.init();
         // The vanilla chat screen closes after command dispatch.
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc->{
+            TaskMemory.tick(mc);
             if(openSettings){
                 openSettings=false;
                 if(mc.field_1724!=null && mc.field_1755==null)com.dwinovo.numen.api.client.screen.NumenScreen.openSettings();
@@ -109,7 +110,7 @@ public final class Companion implements ClientModInitializer {
             }
             return true;
         });
-        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{openSettings=false;Handoff.clear();LocalTasks.clear();VoiceInput.cancel();reset(true);cache=null;});
+        ClientPlayConnectionEvents.DISCONNECT.register((handler,mc)->{TaskMemory.leave();openSettings=false;Handoff.clear();LocalTasks.clear();VoiceInput.cancel();reset(true);cache=null;});
     }
     private static void reset(boolean forget){
         epoch++;pending=null;
@@ -308,7 +309,7 @@ public final class Companion implements ClientModInitializer {
         }catch(Exception e){info("用法 /ai cleararea x1 y1 z1 x2 y2 z2，每边最多 32 格，总计不超过 256 格。");}
     }
     private static void requestPlan(String raw){
-        if(raw.isBlank()||raw.length()>256||Planner.question(raw)){info("请描述要完成的动作和数量，最多 256 个字符。");return;}
+        if(raw.isBlank()||Planner.question(raw)){info("请描述要完成的动作和数量。");return;}
         if(active!=null){info("上一个请求还在处理。");return;}
         boolean separate=Codex.dedicated();boolean localOnly=offline;
         pending=null;

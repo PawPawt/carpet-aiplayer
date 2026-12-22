@@ -1,0 +1,46 @@
+SHA256 6aa6815a6ac83a89fd81bd6fea76b5c6c0af9d9c38500e9051d33f03c508a112
+REOPEN tree no chat
+DEPOSIT 1 total=4 before_replant=true
+REPLANT 1 expected=4 chest=4 held=0
+GROW 1 logs=10 expected=14
+DEPOSIT 2 total=14 before_replant=true
+REPLANT 2 expected=14 chest=14 held=0
+GROW 2 logs=7 expected=21
+DEPOSIT 3 total=21 before_replant=true
+REPLANT 3 expected=21 chest=21 held=0
+STOP_SENT 1182
+STOP_AUDIT busy=false rounds=3 grown=2 expected=21 chest=21 held=0 planted=true ground=[]
+PASS treeReopen 18 rounds=3 grown=2 expected=21 chest=21 held=0 planted=true ground=[]
+PASS failures=0
+CHECKPOINTS 0
+
+Lua
+2 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+3 AP_PIN:acacia:-54:116:70:-53:116:73
+3 AP_BASE:0:0
+3 AP_ORCHARD:0:0:PIN
+4 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+6 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+7 AP_PIN:acacia:-54:116:70:-53:116:73
+7 AP_ROUND:1:4:4
+7 AP_BASE:0:4
+7 AP_ORCHARD:1:4:NEXT
+8 本地模型规划 · 固定树位砍树、存箱、补种，第 2 轮，可用 /ai stop 停止
+9 AP_PIN:acacia:-54:116:70:-53:116:73
+9 AP_REVIEW:0:10:9:1:9:0
+9 AP_ORCHARD:1:4:REVIEW
+10 本地模型决策 · 再搜捡一次（已捡 9，可见 1，寻路失败 9）
+11 AP_PIN:acacia:-54:116:70:-53:116:73
+11 AP_ROUND:2:10:14
+11 AP_BASE:0:14
+11 AP_ORCHARD:2:14:NEXT
+13 本地模型规划 · 固定树位砍树、存箱、补种，第 3 轮，可用 /ai stop 停止
+14 AP_PIN:acacia:-54:116:70:-53:116:73
+14 AP_REVIEW:0:7:7:0:4:0
+14 AP_ORCHARD:2:14:REVIEW
+15 本地模型决策 · 按实收补种并推进任务（已捡 7，可见 0，寻路失败 4）
+16 AP_PIN:acacia:-54:116:70:-53:116:73
+16 AP_ROUND:3:7:21
+16 AP_BASE:0:21
+16 AP_ORCHARD:3:21:NEXT
+17 本地模型规划 · 固定树位砍树、存箱、补种，第 4 轮，可用 /ai stop 停止

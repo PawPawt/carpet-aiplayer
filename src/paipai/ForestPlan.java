@@ -12,15 +12,20 @@ public final class ForestPlan {
     private static final Set<UUID> awaitingSubject=ConcurrentHashMap.newKeySet();
     static final class State {
         volatile boolean model,missingAxe,paused,watch,autoAxe,awaitingBox,awaitingRole,store=true,interrupted;
-        String wood="",anchor,order="";
+        String wood="",order="";
+        transient String anchor;
+        int[] coords;
+        int carried=-1,stored=-1;
+        transient boolean recovering;
         volatile ForestDecision.Decision decision;
         int rounds,done,total,limit,boxes;
-        String repairCall;
+        transient String repairCall;
     }
     private static final Map<UUID,String> requests=new ConcurrentHashMap<>();
     static void remember(UUID who,String prompt){requests.put(who,prompt.substring(0,Math.min(prompt.length(),240)));}
     static void clear(){requests.clear();jobs.clear();awaitingSubject.clear();}
-    static void forget(UUID id){requests.remove(id);jobs.remove(id);awaitingSubject.remove(id);}
+    static void restore(UUID id,State s){jobs.put(id,s);}
+    static void forget(UUID id){TaskMemory.erase(id);requests.remove(id);jobs.remove(id);awaitingSubject.remove(id);}
     static State get(UUID id){return jobs.get(id);}
     static State start(UUID id,int rounds,String wood,boolean store,boolean watch){
         State s=new State();
@@ -60,7 +65,7 @@ public final class ForestPlan {
     }
     static AssistantTurn come(UUID who){
         var s=get(who);
-        if(s!=null){s.paused=true;s.interrupted=false;LocalTasks.end(who);}
+        if(s!=null){s.paused=true;s.interrupted=false;LocalTasks.end(who);TaskMemory.save(who,null,s);}
             return DeliveryPlan.lua(LocalTasks.HEADER+"""
                 local m=minecraft
                 local p=m.owner()
@@ -122,7 +127,7 @@ public final class ForestPlan {
         }
         if(pause(t)){
             boolean come=t.matches(".*(?:过来|来我|到我|回来|找我|身边).*");
-            if(s!=null){s.paused=true;s.missingAxe=false;s.interrupted=false;LocalTasks.end(who);}
+            if(s!=null){s.paused=true;s.missingAxe=false;s.interrupted=false;LocalTasks.end(who);TaskMemory.save(who,null,s);}
             if(come)return come(who);
             return ask(s==null?"当前没有树场工作。":"已暂停，保留树位和进度。");
         }
@@ -152,7 +157,7 @@ public final class ForestPlan {
             if(n.find())s.limit=Planner.number(n.group(1));
             else if(boxes.find()){
                 s.boxes=Planner.number(boxes.group(1));
-                if(s.boxes<1||s.boxes>16)return ask("请直接告诉我目标根数。");
+                if(s.boxes<1||s.boxes>Integer.MAX_VALUE/3456)return ask("请直接告诉我目标根数。");
                 if(!t.matches(".*(?:单箱|小箱|双箱|大箱).*")){
                     s.awaitingBox=true;
                     return ask("我先停下确认。按单箱算是 "+s.boxes*1728+" 根，按双箱算是 "+s.boxes*3456+" 根。算哪种？会计入树场附近已存的原木。");

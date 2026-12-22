@@ -19,7 +19,7 @@ final class Planner {
     static final Set<String> POS=Set.of("go","boat","rail","bridge","tunnel","fly");
     static final Set<String> ITEMS=Set.of("mine","gather","plant","bonemeal","farm","harvest","waitcrop","craft","order","get","give","deposit","withdraw","smelt","feed","breed","repair","cut","enchant","brew","smith","equip","eat","restock","hunt","place","use","mark","visit","wait","waystone");
     static boolean verb(String v){return SIMPLE.contains(v)||POS.contains(v)||ITEMS.contains(v);}
-    static final String FORMAT="只根据玩家的本轮目标规划。只输出一行，英文动作之间用分号分隔，至多 12 步。不输出解释或斜杠、代码。无可行计划只输出 NONE。动作 go 整数X 整数Y 整数Z；无参数动作 "+SIMPLE+"；动作名 物品ID 数量(1..64) 支持 "+ITEMS+"。ID 用 minecraft 英文物品名或 mod:id。order 是自动按需找仓库及采集原料、制作并交给主人，get 是按需收集并交付，craft 只合成，give 是交付已有物品。最后交货不要重复。传送木碑 waystones:waystone，传送核心 waystones:wooden_warp_stone。不要自作主张增加或扩大目标。";
+    static final String FORMAT="只根据玩家的本轮目标规划。只输出一行，英文动作之间用分号分隔，按需要安排步骤。不输出解释或斜杠、代码。无可行计划只输出 NONE。动作 go 整数X 整数Y 整数Z；无参数动作 "+SIMPLE+"；动作名 物品ID 数量(1..64) 支持 "+ITEMS+"。ID 用 minecraft 英文物品名或 mod:id。order 是自动按需找仓库及采集原料、制作并交给主人，get 是按需收集并交付，craft 只合成，give 是交付已有物品。最后交货不要重复。传送木碑 waystones:waystone，传送核心 waystones:wooden_warp_stone。不要自作主张增加或扩大目标。";
     private static final Map<String,String> alias=new HashMap<>();
     static {
         for(String pair:List.of("铁矿=iron_ore","煤矿=coal_ore","钻石矿=diamond_ore","金矿=gold_ore","红石矿=redstone_ore","铜矿=copper_ore","木材=logs","树干=logs","木头=logs","原木=logs","木板=planks","木棍=stick","传送木碑=waystones:waystone","木碑=waystones:waystone","传送核心=waystones:wooden_warp_stone","珍珠=ender_pearl","末影珍珠=ender_pearl","铁=iron_ingot","铁锭=iron_ingot","铁斧=iron_axe","铁镐=iron_pickaxe","土豆=potato","小麦种子=wheat_seeds","牛=cow","绵羊=sheep","羊=sheep","猪=pig","鸡=chicken","兔子=rabbit","马=horse","末影人=enderman","僵尸=zombie","全部=*","所有物品=*","所有=*","矿石=*","农作物=*","作物=*","圆石=cobblestone","原石=cobblestone","刷石机=cobblestone","木炭=charcoal","力量药水=strength","速度药水=swiftness","夜视药水=night_vision","治疗药水=healing","水肺药水=water_breathing","抗火药水=fire_resistance","粗制药水=awkward")){
@@ -64,11 +64,11 @@ final class Planner {
         }catch(Exception e){return null;}
     }
     static List<Step> read(String encoded,boolean model){
-        if(encoded==null||encoded.length()>1000)return List.of();
+        if(encoded==null)return List.of();
         var lst=new ArrayList<Step>();
         for(String t:encoded.split("[;；]",-1)){
             Step st=parse(t);
-            if(st==null||lst.size()>=12||model&&(st.n>64||st.n<1||st.item.equals("*")&&ITEMS.contains(st.op)||Set.of("mark","bridge","tunnel","fly","hunt","portal","waystone","store","place","use").contains(st.op)))return List.of();
+            if(st==null||model&&(st.n>64||st.n<1||st.item.equals("*")&&ITEMS.contains(st.op)||Set.of("mark","bridge","tunnel","fly","hunt","portal","waystone","store","place","use").contains(st.op)))return List.of();
             lst.add(st);
         }
         return List.copyOf(lst);
@@ -98,7 +98,7 @@ final class Planner {
     static final String PREFIX="^(?:(?:帮我|帮忙|给我|请你|麻烦你|请|你|我想要|我缺少|我缺|我还差|我差|我想要你|我需要|我想让你|再|先|去|自动|替我|给我去|帮我去|把|将))+";
     static String clean(String raw){return raw.strip().replaceFirst("[。！!吧呀]+$","").replaceFirst("^(?:麻烦你|你能帮我|请你|帮我|请|你|先|再)+","").strip();}
     static List<Step> local(String raw){
-        if(raw==null||raw.isBlank()||raw.length()>300||question(raw))return List.of();
+        if(raw==null||raw.isBlank()||question(raw))return List.of();
         if(clean(raw).matches("(?:去|自动|去自动|给我)?(?:收|收割|收获)(?:一下|附近的|附近|成熟的)?(?:庄稼|农作物|作物)(?:吧|一下)?"))return List.of(new Step("harvest","*",64));
         String s=clean(raw).replace("一共要","我需要").replace("我现在需要","我需要").replace("我现在缺","我缺").replace("我还缺","我缺").replace("我想要你帮我","帮我").replace("我想让你帮我","帮我").replace("我急需","我需要").replace("给我送来","给我").replace("带回来给我","交给我").replace("然后交到我手上","交给我").replace("做好后交给我","交给我").replace("做好之后给我","交给我").replace("送到我手里","交给我").replace("给我整","帮我做").replace("帮我搞","帮我弄").replace("收割并补种","收割补种").replace("收获并补种","收获补种").replaceAll("(?:[，,]?)(?:如果)?(?:没有材料|材料不够|缺材料|材料不足|缺什么|材料不全)(?:的话)?(?:就)?(?:你)?(?:自己|自行|自动)?(?:去)?(?:收集|找|采集|获取|补齐|弄)(?:材料)?","")
             .replaceAll("[，,]?遇到(?:河流|河|水|山|障碍物|山路)(?:就)?(?:自己|自行|自动)?(?:游过去|游过河|绕过去|绕开)","")
@@ -167,7 +167,7 @@ final class Planner {
                 if(delivery&&!op.equals("order")&&!op.equals("get"))result.add(new Step("give",last.item,n));
             }
         }
-        return result.size()<=12?List.copyOf(result):List.of();
+        return List.copyOf(result);
     }
 }
 

@@ -54,7 +54,7 @@ final class DeliveryPlan {
             if(item==null||item==class_1802.field_8162)return Map.of();
             goals.merge(key(item),n,Integer::sum);
         }
-        return goals.size()>8?Map.of():goals;
+        return goals;
     }
     static AssistantTurn tryPlan(UUID companion,ModelRequest req)throws Exception{
         if(req.tools().stream().noneMatch(t->t.name().equals("Lua")))return null;

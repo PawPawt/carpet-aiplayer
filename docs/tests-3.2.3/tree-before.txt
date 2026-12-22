@@ -1,0 +1,13 @@
+SHA256 6aa6815a6ac83a89fd81bd6fea76b5c6c0af9d9c38500e9051d33f03c508a112
+OWNER_ALLOW 8
+SEND workspace 18 那你就去收集原木然后收集到箱子中 然后再重新种上 一直循环
+EXIT tree before storage rounds=0 grown=0 expected=4 chest=0 held=4 planted=false ground=[]
+PASS failures=0
+CHECKPOINTS 1
+
+Lua
+2 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+3 AP_PIN:acacia:-54:116:70:-53:116:73
+3 AP_BASE:0:0
+3 AP_ORCHARD:0:0:PIN
+4 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止

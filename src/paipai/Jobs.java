@@ -74,7 +74,7 @@ final class Jobs {
             if(!Body.mine(b,id)){Body.say(server,"请先用 /ai spawn 或 /player MC_GPT spawn 召唤假人。");return;}
             if(!b.method_5805()||!allowedMode(b,list)){Body.say(server,"此任务需要生存模式。创造模式可以在地面行走、跟随和寻路。");return;}
             active=new Jobs(server,id,b,p.method_51469()==b.method_51469()?hit:null,raw,list);
-            active.goal=list.size()>12?"区域挖掘 "+list.size()+" 格":Planner.show(list);Body.say(server,"已接单 · "+active.goal);
+            active.goal=list.size()>12?"共 "+list.size()+" 步":Planner.show(list);Body.say(server,"已接单 · "+active.goal);
         });
     }
     private void reset(){

@@ -1,0 +1,65 @@
+SHA256 6aa6815a6ac83a89fd81bd6fea76b5c6c0af9d9c38500e9051d33f03c508a112
+QUEUE legacy=150 skill=150 parsedRounds=150
+OWNER_ALLOW 8
+SEND quick 34 麦田里金黄的那批先入袋，空出来的地接着播小麦。接下来把散落的原木拾掇进箱，最后劳驾从储物箱给我递三块铁锭
+PASS quick 34 crop=0 wheat=1 ownerIron=3 stock=2 held=0 logs=6 ground=[]
+OWNER_ALLOW 8
+SEND workspace 40 从箱子里拿一块铁锭、两块金锭、三块铜锭、四个苹果、五个面包、六根木棍，全部交给我
+PASS workspace 40 iron_ingot=1/8/0 gold_ingot=2/7/0 copper_ingot=3/6/0 apple=4/5/0 bread=5/4/0 stick=6/3/0  ground=[]
+OWNER_ALLOW 8
+SEND quickbutton 41 从箱子里捎三块铁锭给我
+PASS quickbutton 41 iron=3 held=0 near=0 far=0 apples=0/0 ground=[]
+OWNER_ALLOW 8
+SEND button 44 从箱子里取70块铁锭交给我
+PASS button 44 iron=70 held=0 left=0 ground=[]
+OWNER_ALLOW 8
+SEND @AI 14 帮我做一把石镐、一个箱子和四根火把，木料和石料在附近箱子里，煤炭掉在地上，自己捡起来用，做好都交给我。别动钻石
+PASS @AI 14 pick=1 torch=4 chest=1 coalPicked=true diamonds=5 ground=[]
+OWNER_ALLOW 8
+SEND J 2 把附近成熟的小麦收割后重新种上。
+PASS J 2 crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+OWNER_ALLOW 8
+SEND V 4 从箱子里取出3块铁锭交给我。
+PASS V 4 ownerIron=3 chestIron=4 ground=[]
+OWNER_ALLOW 8
+SEND workspace 42 先把箱子里一个苹果给我，再取三块铁锭给我
+EXIT mid-task iron=0 held=1 near=0 far=0 apples=1/3 ground=[]
+PASS failures=0
+CHECKPOINTS 1
+
+Lua
+2 本地模型规划 1/3 · 收成熟小麦并补种 → 只捡原木入箱 → 取3个铁锭交给玩家
+3 AP_CROP:1:1
+5 本地模型规划 2/3 · 只捡原木入箱 → 取3个铁锭交给玩家
+6 AP_LOG:6:0:0:0
+8 本地模型规划 3/3 · 取3个铁锭交给玩家
+9 AP_GIVE:3:3
+13 本地模型规划 1/6 · 取1个铁锭交给玩家 → 取2个金锭交给玩家 → 取3个铜锭交给玩家 → 取4个苹果交给玩家 → 取5个面包交给玩家
+14 AP_GIVE:1:1
+15 本地模型规划 2/6 · 取2个金锭交给玩家 → 取3个铜锭交给玩家 → 取4个苹果交给玩家 → 取5个面包交给玩家 → 取6个木棍交给玩家
+16 AP_GIVE:2:2
+17 本地模型规划 3/6 · 取3个铜锭交给玩家 → 取4个苹果交给玩家 → 取5个面包交给玩家 → 取6个木棍交给玩家
+18 AP_GIVE:3:3
+19 本地模型规划 4/6 · 取4个苹果交给玩家 → 取5个面包交给玩家 → 取6个木棍交给玩家
+20 AP_GIVE:4:4
+21 本地模型规划 5/6 · 取5个面包交给玩家 → 取6个木棍交给玩家
+22 AP_GIVE:5:5
+23 本地模型规划 6/6 · 取6个木棍交给玩家
+24 AP_GIVE:6:6
+27 本地模型规划 1/1 · 取3个铁锭交给玩家
+28 AP_SHORT:1:3
+29 模型重新规划 · 扩大搜索 1/1 · 取3个铁锭交给玩家
+30 AP_GIVE:3:3
+33 本地模型规划 1/1 · 取70个铁锭交给玩家
+34 AP_GIVE:64:64
+35 本地模型规划 1/1 · 取70个铁锭交给玩家
+36 AP_GIVE:6:6
+41 按配方备料、制作并交给玩家
+42 DELIVERY_DONE
+46 本地模型规划 1/1 · 收成熟小麦并补种
+47 AP_CROP:1:1
+50 本地模型规划 1/1 · 取3个铁锭交给玩家
+51 AP_GIVE:3:3
+54 本地模型规划 1/2 · 取1个苹果交给玩家 → 取3个铁锭交给玩家
+55 AP_GIVE:1:1
+56 本地模型规划 2/2 · 取3个铁锭交给玩家

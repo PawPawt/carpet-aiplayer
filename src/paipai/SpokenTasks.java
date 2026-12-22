@@ -65,7 +65,7 @@ final class SpokenTasks {
             if(times.find()){
                 if(!has(t,"一轮接一轮|一次又一次|一遍又一遍")){
                     rounds=Planner.number(times.group(1));
-                    if(rounds<1||rounds>100||times.find())return clarify("请明确做几轮，支持 1 到 100 轮，也可以说一直循环。");
+                    if(rounds<1||times.find())return clarify("请用正整数说明轮数，也可以说一直循环。");
                 }
             }else if(has(t,"[0-9两二三四五六七八九十百]"))return clarify("数量是指原木还是轮数？我还没有开始。");
 

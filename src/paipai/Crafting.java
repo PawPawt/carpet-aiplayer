@@ -332,7 +332,7 @@ final class Crafting {
                 }
                 if(reserved>0){valid=false;break;}
             }
-            if(!valid||plan.history.size()>100)continue;
+            if(!valid)continue;
             var net=new LinkedHashMap<String,Integer>();var peak=new LinkedHashMap<String,Integer>();
             var steps=new ArrayList<Map.Entry<String,Integer>>();
             for(var step:plan.history){

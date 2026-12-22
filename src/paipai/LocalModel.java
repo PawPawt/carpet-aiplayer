@@ -60,7 +60,7 @@ final class LocalModel {
     }
     static String plan(String text)throws InterruptedException{
         String prompt="你负责把Minecraft中文任务转成脚本。只输出英文动作+物品ID+阿拉伯数字，禁止解释，多个步骤用分号隔开。物品ID不要带minecraft:。需要成品交货使用order，单纯合成craft，挖矿mine，种植plant，收割harvest，取出withdraw，存入deposit，烧制smelt，整理箱子sort，移动go X Y Z。不能处理就输出NONE。例子：弄些木棍给我 -> order stick 4；我需要两把铁斧 -> order iron_axe 2；先挖两个铁矿，再存入箱子 -> mine iron_ore 2;deposit raw_iron 2；做两座传送木碑 -> order waystones:waystone 2。";
-        String generated=run(prompt,text,92);
+        String generated=run(prompt,text,Math.max(256,Math.min(4096,96+text.length()*4)));
         if(generated.isEmpty())return "";
         var plan=Planner.read(generated,true);
         if(plan.isEmpty())return "";

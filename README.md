@@ -2,9 +2,15 @@
 
 在 Minecraft Java 1.20.4 里，用中文或语音给伙伴下达任务。伙伴能用 Lua 查询背包和附近容器，按配方取料、捡掉落物、合成，再把成品交给你。
 
-**[下载 3.2.2 · Fabric JAR](https://github.com/PawPawt/carpet-aiplayer/raw/refs/heads/main/downloads/carpet-aiplayer-1.20.4-3.2.2.jar)**　[使用说明](使用说明.md)　[任务实测与回执](docs/tests-3.2.2/)　[界面截图](docs/tests-3.2.0/)　[构建源码](BUILD.md)　[SHA-256](SHA256SUMS)
+**[下载 3.2.3 · Fabric JAR](https://github.com/PawPawt/carpet-aiplayer/raw/refs/heads/main/downloads/carpet-aiplayer-1.20.4-3.2.3.jar)**　[使用说明](使用说明.md)　[任务实测与回执](docs/tests-3.2.3/)　[界面截图](docs/tests-3.2.0/)　[构建源码](BUILD.md)　[SHA-256](SHA256SUMS)
 
 ![聊天顶部切换模型与管理伙伴](docs/tests-3.2.0/Switch.png)
+
+## 3.2.3 可以一次交代多件事
+
+在单人世界选择本地模型，试着说「从箱子里拿一块铁锭、两块金锭、三块铜锭、四个苹果、五个面包、六根木棍，全部交给我」。伙伴可以重复调用技能，执行队列没有固定步数上限。取货时会核对已拿到的数量。近处缺货时，模型可以换一个搜索范围。
+
+退出世界后，未完成的本地技能队列和循环林场会在同一玩家、伙伴与维度就绪时自动恢复。用 `/ai stop` 结束选中伙伴的工作并清除续做记录。[查看测试方法、实测结果和适用范围](docs/tests-3.2.3/)
 
 ## 3.2.2 可以接着上句话安排工作
 
@@ -32,7 +38,7 @@
 
 ## 开始使用
 
-1. 使用 Java 17+、Minecraft 1.20.4、Fabric Loader 0.18.1+ 和 [Fabric API](https://modrinth.com/mod/fabric-api)。退出游戏，把 3.2.2 的 JAR 放进实例的 `mods` 目录。**不要同时安装独立版 Numen、旧版 carpet-aiplayer 或 carpet-companion**。保留原配置和存档。
+1. 使用 Java 17+、Minecraft 1.20.4、Fabric Loader 0.18.1+ 和 [Fabric API](https://modrinth.com/mod/fabric-api)。退出游戏，把 3.2.3 的 JAR 放进实例的 `mods` 目录。**不要同时安装独立版 Numen、旧版 carpet-aiplayer 或 carpet-companion**。保留原配置和存档。
 2. 点击聊天顶部的模型名即可切换所有伙伴共用的模型。点击「踢出」并确认，当前 AI 伙伴会下线，之后可在原处点击「召回」。游戏内输入 `/ai settings` 或通过 [Mod Menu](https://modrinth.com/mod/modmenu) 打开设置。选择本地 Qwen、Codex 登录或原版模型接口。模型和本地语音运行组件需另外准备，详见[使用说明](使用说明.md)。联网模型会收到对话和相关游戏状态，可能消耗额度。
 3. 在按键设置中找到伙伴列表，召唤并选中伙伴。用 `@AI` 发送任务，按住 V 说话或按 J 开关连续对话，实际以绑定为准。输入 `/ai stop` 停止。请先检查权限提示再批准操作。
 4. [Carpet](https://modrinth.com/mod/carpet) 可选。使用旧版 `/ai spawn` 或 `/player` 假人功能时安装 1.4.128 及以上的对应版本。
@@ -53,7 +59,8 @@
 
 | 版本 | 安装文件 | 源码与说明 | 主要变化 |
 | --- | --- | --- | --- |
-| 3.2.2 | [下载 JAR](https://github.com/PawPawt/carpet-aiplayer/raw/refs/heads/main/downloads/carpet-aiplayer-1.20.4-3.2.2.jar) | [源码](src/) · [说明](使用说明.md) | 支持看守、追问、库存目标、暂停恢复和补做木斧。可组合收割和取货，逐步核对执行结果。 |
+| 3.2.3 | [下载 JAR](https://github.com/PawPawt/carpet-aiplayer/raw/refs/heads/main/downloads/carpet-aiplayer-1.20.4-3.2.3.jar) | [源码](src/) · [说明](使用说明.md) | 任务队列取消四步上限，支持重复技能、遇阻调整和本地单人存档续做。 |
+| 3.2.2 | [下载 JAR](https://github.com/PawPawt/carpet-aiplayer/raw/refs/heads/main/downloads/carpet-aiplayer-1.20.4-3.2.2.jar) | [源码](https://github.com/PawPawt/carpet-aiplayer/tree/a1b70a5/src) · [说明](https://github.com/PawPawt/carpet-aiplayer/blob/a1b70a5/使用说明.md) | 支持看守、追问、库存目标、暂停恢复和补做木斧。可组合收割和取货，逐步核对执行结果。 |
 | 3.2.1 | [下载 JAR](https://github.com/PawPawt/carpet-aiplayer/raw/refs/heads/main/downloads/carpet-aiplayer-1.20.4-3.2.1.jar) | [源码](https://github.com/PawPawt/carpet-aiplayer/tree/9c520e935f7056b20750677e246b3c85c99f2431/src/) · [说明](https://github.com/PawPawt/carpet-aiplayer/blob/9c520e935f7056b20750677e246b3c85c99f2431/使用说明.md) | 合并模型确认框，修复原木存箱、分散拾取、定量交付及语音坐标。 |
 | 3.2.0 | [下载 JAR](https://github.com/PawPawt/carpet-aiplayer/raw/refs/heads/main/downloads/carpet-aiplayer-1.20.4-3.2.0.jar) | [源码](https://github.com/PawPawt/carpet-aiplayer/tree/50b427964ee61bb29cad663b2b4fabd7927bcc4f/src/) · [说明](https://github.com/PawPawt/carpet-aiplayer/blob/50b427964ee61bb29cad663b2b4fabd7927bcc4f/使用说明.md) | 聊天中切换模型、踢出和召回 AI 伙伴，整合设置，重做字体和明暗主题。 |
 | 3.1.0 | [下载 JAR](https://github.com/PawPawt/carpet-aiplayer/raw/refs/heads/main/downloads/carpet-aiplayer-1.20.4-3.1.0.jar) | [源码](https://github.com/PawPawt/carpet-aiplayer/tree/e5c4017dd83710dd4b16024fd011a0899552ab6c/src/) · [说明](https://github.com/PawPawt/carpet-aiplayer/tree/e5c4017dd83710dd4b16024fd011a0899552ab6c/使用说明.md) | 合并伙伴和 Lua，支持三种模型来源、SenseVoice 与 Serena，Fabric ID 为 `aiplayer`。 |

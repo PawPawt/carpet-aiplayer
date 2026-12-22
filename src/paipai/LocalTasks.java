@@ -223,7 +223,12 @@ public final class LocalTasks {
         local goal=ROUNDS
         local rounds,total=DONE,TOTAL
         print('AP_PIN:'..wood..':'..root.x..':'..root.y..':'..root.z..':'..box.p.x..':'..box.p.y..':'..box.p.z)
-        local function halt(reason) print('AP_ORCHARD:'..rounds..':'..total..':'..reason) end
+        local function halt(reason)
+          if reason=='PIN' or reason=='WAIT' or reason=='NEXT' then
+            print('AP_BASE:'..m.count(log)..':'..(STORE and (boxcount(box.p,log) or -1) or 0))
+          end
+          print('AP_ORCHARD:'..rounds..':'..total..':'..reason)
+        end
         local function tidy()
           pickup(log,9999)
           pickup(sap,9999)
@@ -253,6 +258,30 @@ public final class LocalTasks {
             halt('WAIT') return
           end
           local review=CHECKPOINT
+          -- A disconnect can happen between the dig, the deposit and the next receipt.
+          if RECOVERING and BASEHAND>=0 then
+            local state=block(root)
+            local deposited=0
+            if STORE then
+              local stock=boxcount(box.p,log)
+              if not stock or BASESTOCK<0 or stock<BASESTOCK then halt('BOX') return end
+              deposited=stock - (BASESTOCK)
+            end
+            if state=='minecraft:air' then
+              if m.count(sap)<1 or m.count(log)<BASEHAND then halt('ROOT') return end
+              for dy=1,12 do
+                local a=pos(root,dy)
+                if block(a)~=log then break end
+                if not pcall(m.dig,{a}) then halt('ROOT') return end
+              end
+              review={start=BASEHAND,expected=math.max(0,(review and review.expected or 1)-deposited),choice='SEARCH'}
+              total=total+deposited
+            elseif state==sap and (review or deposited>0) then
+              total=total+(STORE and deposited or math.max(0,m.count(log) - (BASEHAND)))
+              rounds=rounds+1
+              halt(goal>0 and rounds>=goal and 'OK' or 'NEXT') return
+            elseif state==log then review=nil end
+          end
           local start,before,expected
           if not review then
             if QUOTA>0 and inventory()>=QUOTA then halt('STOCK') return end
@@ -433,6 +462,9 @@ public final class LocalTasks {
                     if(state!=null&&state.callId.equals(callId)&&last.contains("AP_ORCHARD:")){
                         var next=advance(who,state,receipt);
                         if(next!=null)return next;
+                        if(farm!=null&&!farm.paused&&!farm.interrupted&&!Thread.currentThread().isInterrupted()){
+                            farm.paused=true;TaskMemory.save(who,null,farm);
+                        }
                     }
                     end(who);
                     return SkillPlan.feedback(who,callId,receipt,report(who,last,receipt));
@@ -440,6 +472,8 @@ public final class LocalTasks {
             }
         }
         if(q.isEmpty())return null;
+        var saved=TaskMemory.resume(who,q);
+        if(saved!=null)return saved;
         ForestPlan.remember(who,q);
         var planned=SkillPlan.start(who,q);
         if(planned!=null)return planned;
@@ -517,6 +551,28 @@ public final class LocalTasks {
     static AssistantTurn restart(UUID who,ForestPlan.State s){
         return cycle(who,null,s.rounds,s.done,s.total,s.anchor,s.wood,System.nanoTime());
     }
+    static String checkedWood(String w){
+        if(w==null||(!w.isEmpty()&&!WOOD.containsValue(w)))throw new IllegalArgumentException("无效树种");
+        return w;
+    }
+    private static String makeAnchor(String root,String boxPos){
+        return "local log=id('log')\nlocal sap=wood=='mangrove' and id('propagule') or id('sapling')\n"
+            +"local tree={pos="+root+",name=log}\nlocal box={p="+boxPos+"}\n"
+            +"if not WATCH then local a=m.self().pos if math.abs(a.x-tree.pos.x)>6 or math.abs(a.z-tree.pos.z)>6 then m.walk(tree.pos,2) end end\n"
+            +"local supply=nil\nfor _,b in ipairs(m.find_blocks('chest','barrel',{radius=16,count=16})) do "
+            +"if (boxcount(b.pos,sap) or 0)>0 then supply=b.pos break end end\n";
+    }
+    static AssistantTurn restoreTree(UUID id,ForestPlan.State s,boolean run)throws Exception{
+        checkedWood(s.wood);
+        int[] p=s.coords;
+        if(p!=null){
+            if(p.length!=6||s.wood.isEmpty())throw new IllegalArgumentException();
+            s.anchor=makeAnchor("{x="+p[0]+",y="+p[1]+",z="+p[2]+"}","{x="+p[3]+",y="+p[4]+",z="+p[5]+"}");
+        }
+        s.interrupted=false;s.recovering=true;
+        ForestPlan.restore(id,s);
+        return run?restart(id,s):null;
+    }
     private static String point(Matcher m,int i){
         return "{x="+m.group(i)+",y="+m.group(i+1)+",z="+m.group(i+2)+"}";
     }
@@ -527,6 +583,7 @@ public final class LocalTasks {
         var decision=farm.decision;
         String program=(start+ORCHARD).replace("CHECKPOINT",decision==null?"nil":decision.lua()).replace("SPECIES","'"+wood+"'").replace("LIMIT","0")
             .replace("PLANT","true").replace("CHOP","true").replace("ROUNDS",""+goal)
+            .replace("RECOVERING",""+farm.recovering).replace("BASEHAND",""+farm.carried).replace("BASESTOCK",""+farm.stored)
             .replace("DONE",""+done).replace("TOTAL",""+total)
             .replace("ACQUIRE",""+(anchor==null)).replace("ALLOW_SAPLING","true").replace("WATCH",""+farm.watch)
             .replace("STORE",""+farm.store).replace("QUOTA",""+farm.limit);
@@ -535,6 +592,7 @@ public final class LocalTasks {
         if(previous==null)cycles.put(who,next);
         else if(!cycles.replace(who,previous,next))return DeliveryPlan.reply("树场已停止。");
         trees.put(who,System.nanoTime()+TimeUnit.MINUTES.toNanos(5));
+        TaskMemory.save(who,null,farm);
         return turn;
     }
     private static AssistantTurn advance(UUID who,Cycle c,String receipt)throws Exception{
@@ -549,20 +607,21 @@ public final class LocalTasks {
         int count=Integer.parseInt(step.group(1)),total=Integer.parseInt(step.group(2));
         String status=step.group(3);
         boolean waiting=status.equals("WAIT")||status.equals("PIN");
-        String anchor="local log=id('log')\nlocal sap=wood=='mangrove' and id('propagule') or id('sapling')\n"
-            +"local tree={pos="+point(pin,2)+",name=log}\nlocal box={p="+point(pin,5)+"}\n"
-            +"if not WATCH then local a=m.self().pos if math.abs(a.x-tree.pos.x)>6 or math.abs(a.z-tree.pos.z)>6 then m.walk(tree.pos,2) end end\n"
-            +"local supply=nil\nfor _,b in ipairs(m.find_blocks('chest','barrel',{radius=16,count=16})) do "
-            +"if (boxcount(b.pos,sap) or 0)>0 then supply=b.pos break end end\n";
+        String anchor=makeAnchor(point(pin,2),point(pin,5));
         if(c.anchor!=null&&(!anchor.equals(c.anchor)||!pin.group(1).equals(c.species)))return null;
+        farm.coords=java.util.stream.IntStream.rangeClosed(2,7).map(i->Integer.parseInt(pin.group(i))).toArray();
         farm.anchor=anchor;farm.wood=pin.group(1);
-        farm.done=count;farm.total=total;
+        farm.done=count;farm.total=total;farm.recovering=false;
+        var base=Pattern.compile("AP_BASE:(\\d+):(-?\\d+)").matcher(msg);
+        if(base.find()){farm.carried=Integer.parseInt(base.group(1));farm.stored=Integer.parseInt(base.group(2));}
         if(status.equals("REVIEW")){
             var data=Pattern.compile("AP_REVIEW:(\\d+):(\\d+):(\\d+):(\\d+):(\\d+):(\\d+)").matcher(msg);
             if(!data.find()||count!=c.round||total!=c.total||farm.decision!=null)
                 return DeliveryPlan.reply("无法核对本轮的拾取记录，没有重复砍树。");
             var seen=new ForestDecision.Observation(Integer.parseInt(data.group(1)),Integer.parseInt(data.group(2)),
                 Integer.parseInt(data.group(3)),Integer.parseInt(data.group(4)),Integer.parseInt(data.group(5)),Integer.parseInt(data.group(6)));
+            farm.decision=new ForestDecision.Decision(seen,ForestDecision.Action.SEARCH,false);
+            TaskMemory.save(who,null,farm);
             var next=ForestDecision.choose(farm,seen);
             if(Thread.currentThread().isInterrupted()||cycles.get(who)!=c||farm.paused||farm.interrupted)
                 throw new InterruptedException();
@@ -584,6 +643,8 @@ public final class LocalTasks {
         }
         if(!waiting&&!status.equals("NEXT")){
             farm.paused=true;
+            if(status.equals("OK")||status.equals("STOCK"))TaskMemory.erase(who);
+            else TaskMemory.save(who,null,farm);
             if(status.equals("STOCK")){
                 end(who);
                 return DeliveryPlan.reply("树场附近已存原木达到 "+farm.limit+" 根，已停。完成 "+count+" 轮。");
@@ -595,13 +656,12 @@ public final class LocalTasks {
             return null;
         }
         if(count!=c.round+(waiting?0:1)||(waiting?total!=c.total:total<c.total)||c.target!=0&&count>=c.target)return null;
-        if(c.target>0&&!farm.watch&&waiting&&System.nanoTime()-c.since>TimeUnit.MINUTES.toNanos(30)){
-            end(who);farm.paused=true;
-            return DeliveryPlan.reply("等待树苗长大超过 30 分钟，已暂停。已完成 "+count+" 轮。");
-        }
         return cycle(who,c,c.target,count,total,anchor,pin.group(1),waiting?c.since:System.nanoTime());
     }
     private static AssistantTurn fetch(UUID who,String id,int n) throws Exception {
+        return fetch(who,id,n,0,false);
+    }
+    static AssistantTurn fetch(UUID who,String id,int n,int credit,boolean wide) throws Exception {
         var server=net.minecraft.class_310.method_1551().method_1576();
         if(server==null)return null;
         var ready=new CompletableFuture<Boolean>();
@@ -611,7 +671,8 @@ public final class LocalTasks {
             ready.complete(bot!=null);
         });
         if(!ready.get(4,TimeUnit.SECONDS))return DeliveryPlan.reply("伙伴不在线，未取物。");
-        return DeliveryPlan.lua(HEADER+LIB+FETCH.replace("ITEM",id).replace("LIMIT",""+n),"从容器取出指定物品交给主人");
+        return DeliveryPlan.lua(HEADER+LIB+FETCH.replace("ITEM",id).replace("LIMIT",""+n)
+            .replace("local moved=0","local moved="+credit).replace("radius=16,count=16",wide?"radius=32,count=64":"radius=16,count=16"),"从容器取出指定物品交给主人");
     }
     private static AssistantTurn logs(UUID who,String species,int n,boolean plant,boolean chop){
         if(chop)trees.put(who,System.nanoTime()+TimeUnit.MINUTES.toNanos(2));
@@ -629,7 +690,6 @@ public final class LocalTasks {
                 case "AXE"->"缺斧头，已停。";
                 case "SAP"->"树苗不足，保留原树。";
                 case "BOX"->"无法核实存箱数量，已停。";
-                case "TIME"->"等了 30 分钟还没长成，已停。";
                 case "SEED"->"没有确认补种成功，已停。";
                 case "DROP"->"有原木或树苗未收齐，已停。";
                 default->"原树位发生变化或有残余树干，已停。";

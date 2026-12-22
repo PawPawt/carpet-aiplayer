@@ -95,6 +95,19 @@ public final class AgentBridge {
         }
         return s.replaceFirst("^(?:local m,mc=minecraft,minecraft\\s*\\n){2,}","local m,mc=minecraft,minecraft\n");
     }
+    private static boolean unchangedFailure(ModelRequest req){
+        for(int i=req.messages().size()-1;i>=0;i--){
+            var m=req.messages().get(i);
+            if(m instanceof Msg.Tool t){
+                try{
+                    var result=JsonParser.parseString(t.content()).getAsJsonObject();
+                    return result.has("success")&&!result.get("success").getAsBoolean();
+                }catch(RuntimeException ignore){return false;}
+            }
+            if(m instanceof Msg.User u&&!LocalTasks.query(u.content()).isEmpty())break;
+        }
+        return false;
+    }
     public static AssistantTurn parse(String raw,ModelRequest req){
         if(req.tools().isEmpty())return new AssistantTurn(raw,List.of(),null);
         int start=raw.indexOf('{'),end=raw.lastIndexOf('}');
@@ -126,7 +139,8 @@ public final class AgentBridge {
             if(m instanceof Msg.User u&&!u.meta()&&(!u.content().strip().startsWith("<")||!LocalTasks.query(u.content()).isEmpty()))break;
             if(m instanceof Msg.Assistant a&&a.turn().toolCalls().stream().anyMatch(t->t.name().equals(tool.name())&&t.arguments().equals(args.toString())))repeats++;
         }
-        if(repeats>=2)return new AssistantTurn("同一步已经尝试两次，我先停下了。可以在任务记录里查看上次回执。",List.of(),null);
+        if(repeats>0&&unchangedFailure(req))
+            throw new IllegalArgumentException("相同工具调用已失败，先检查现场或查询 API，换参数或换方法。");
         return new AssistantTurn("",List.of(new LlmToolCall("call_"+UUID.randomUUID().toString().replace("-",""),tool.name(),args.toString())),null);
     }
     // A completed read-only position query needs no second inference. Require a
