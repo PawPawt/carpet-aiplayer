@@ -3,7 +3,7 @@
   "package": "paipai.bridge",
   "compatibilityLevel": "JAVA_17",
   "client": [
-    "TreeDigMixin",
+    "OwnerPermissionsMixin", "ForestInterruptMixin", "TreeDigMixin",
     "MindMixin",
     "SpeechMixin",
     "RecognitionMixin",

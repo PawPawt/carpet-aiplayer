@@ -1,0 +1,137 @@
+6ee18c5e60e6dd61127b250045dd3a09a30494b13a9206153a3be5362938d9df
+mods 5
+OWNER_ALLOW 8
+SEND quick 29 长出来就砍掉，再种上
+FOLLOW 29 树
+PASS quick 29 job=29 phase=1 held=4 chest=0 sap=true near=false woodAxes=0 liveTree=false ground=[]
+OWNER_ALLOW 8
+SEND quick 25 你就在这里守着这些树
+FOLLOW 25 木头够两箱就停
+FOLLOW 25 单箱
+FOLLOW 25 长出来就砍掉，再种上
+PASS quick 25 job=25 phase=3 held=0 chest=0 sap=true near=false woodAxes=0 liveTree=false ground=[]
+OWNER_ALLOW 8
+SEND quick 21 你就在这里守着这些树
+FOLLOW 21 长出来就砍掉，再种上
+GROWN job=21 logs=10
+PASS quick 21 job=21 phase=1 held=10 chest=0 sap=true near=false woodAxes=0 liveTree=false ground=[]
+OWNER_ALLOW 8
+SEND quick 26 砍金合欢树，把原木存箱后重新种上，一直循环
+FOLLOW 26 先别砍了，过来一下
+ARRIVED after pause job=26 phase=1 held=0 chest=4 sap=true near=true woodAxes=0 liveTree=false ground=[]
+FOLLOW 26 行了，你接着干吧
+GROWN job=26 logs=10
+PASS quick 26 job=26 phase=2 held=0 chest=14 sap=true near=false woodAxes=0 liveTree=false ground=[]
+OWNER_ALLOW 8
+SEND quick 28 砍金合欢树，把原木存箱后重新种上，一直循环
+FOLLOW 28 先别砍了，过来一下
+ARRIVED after pause job=28 phase=1 held=0 chest=4 sap=true near=true woodAxes=0 liveTree=false ground=[]
+FOLLOW 28 把刚才的事情继续干
+GROWN job=28 logs=10
+PASS quick 28 job=28 phase=2 held=0 chest=14 sap=true near=false woodAxes=0 liveTree=false ground=[]
+FINISH 5/5
+PASS failures=0
+
+---
+> 长出来就砍掉，再种上
+  你指的是树还是作物？答「树」会在附近同一树位循环采伐补种，也可以告诉我作物名。
+> 树
+  Lua · 原地砍树、收集、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 原地砍树、收集、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:NEXT
+  Lua · 原地砍树、收集、补种，第 2 轮，可用 /ai stop 停止
+> 你就在这里守着这些树
+  Lua · 本地模型规划 · 原地观察树木，不采伐
+  AP_PIN:acacia:-54:116:70:-59:116:69
+  AP_ORCHARD:0:0:PIN
+> 木头够两箱就停
+  我先停下确认。按单箱算是 3456 根，按双箱算是 6912 根。算哪种？会计入树场附近已存的原木。
+> 单箱
+  已记下目标 3456 根。想开始采集时请告诉我。
+> 长出来就砍掉，再种上
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-59:116:69
+  AP_ORCHARD:0:0:PIN
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-59:116:69
+  AP_ORCHARD:0:0:STOCK
+  树场附近已存原木达到 3456 根，已停。完成 0 轮。
+> 你就在这里守着这些树
+  Lua · 本地模型规划 · 原地观察树木，不采伐
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 本地模型规划 · 原地观察树木，不采伐
+> 长出来就砍掉，再种上
+  Lua · 本地模型规划 · 原地砍树、收集、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:10:10:0:1:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 10，可见 0，寻路失败 1）
+  FINISH
+> 砍金合欢树，把原木存箱后重新种上，一直循环
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:1:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 1）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:NEXT
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 2 轮，可用 /ai stop 停止
+> 先别砍了，过来一下
+  Lua · 暂停树场并走到你身边
+  AP_NEAR
+  我过来了。说「接着干」就能恢复已暂停的树场任务。
+> 行了，你接着干吧
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 2 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:10:10:0:5:0
+  AP_ORCHARD:1:4:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 10，可见 0，寻路失败 5）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:2:10:14
+  AP_ORCHARD:2:14:NEXT
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 3 轮，可用 /ai stop 停止
+> 砍金合欢树，把原木存箱后重新种上，一直循环
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:NEXT
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 2 轮，可用 /ai stop 停止
+> 先别砍了，过来一下
+  Lua · 暂停树场并走到你身边
+  AP_NEAR
+  我过来了。说「接着干」就能恢复已暂停的树场任务。
+> 把刚才的事情继续干
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 2 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:10:10:0:3:0
+  AP_ORCHARD:1:4:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 10，可见 0，寻路失败 3）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:2:10:14
+  AP_ORCHARD:2:14:NEXT
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 3 轮，可用 /ai stop 停止

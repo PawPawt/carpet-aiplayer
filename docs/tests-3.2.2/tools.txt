@@ -1,0 +1,160 @@
+6ee18c5e60e6dd61127b250045dd3a09a30494b13a9206153a3be5362938d9df
+mods 5
+OWNER_ALLOW 8
+SEND workspace 24 帮我一直砍树
+FOLLOW 24 没斧头就自己做
+PASS workspace 24 job=24 phase=1 held=4 chest=0 sap=true near=false woodAxes=1 liveTree=false ground=[]
+OWNER_ALLOW 8
+SEND workspace 27 帮我一直砍树
+FOLLOW 27 没斧头就自己做
+PASS workspace 27 job=27 phase=1 held=0 chest=0 sap=false near=false woodAxes=0 liveTree=true ground=[]
+OWNER_ALLOW 8
+SEND workspace 20 帮我一直砍树
+PASS workspace 20 job=20 phase=0 held=4 chest=0 sap=true near=false woodAxes=0 liveTree=false ground=[]
+OWNER_ALLOW 8
+SEND workspace 23 以后这片林子就交给你了
+FOLLOW 23 第二种
+PASS workspace 23 job=23 phase=1 held=0 chest=4 sap=true near=false woodAxes=0 liveTree=false ground=[]
+OWNER_ALLOW 8
+SEND workspace 15 砍金合欢树，把原木放进箱子并种上树苗，等长大再砍，重复这个过程三轮
+DEPOSIT 1 total=4 before_replant=true
+REPLANT 1 expected=4 chest=4 held=0
+GROW 1 logs=10 expected=14
+LEAF_TICKS 100 groundBefore=15
+DEPOSIT 2 total=14 before_replant=true
+REPLANT 2 expected=14 chest=14 held=0
+GROW 2 logs=7 expected=21
+LEAF_TICKS 57 groundBefore=10
+DEPOSIT 3 total=21 before_replant=true
+REPLANT 3 expected=21 chest=21 held=0
+PASS workspace 15 rounds=3 grown=2 expected=21 chest=21 held=0 planted=true ground=[]
+OWNER_ALLOW 8
+SEND workspace 16 砍金合欢树，把原木放进箱子并种上树苗，等长大再砍，重复这个过程三轮
+DEPOSIT 1 total=4 before_replant=true
+REPLANT 1 expected=4 chest=4 held=0
+GROW 1 logs=10 expected=14
+PASS workspace 16 rounds=1 grown=1 expected=14 chest=4 held=0 planted=false ground=[]
+OWNER_ALLOW 8
+SEND workspace 17 一直循环砍金合欢树，把原木存进箱子并补种树苗
+DEPOSIT 1 total=4 before_replant=true
+REPLANT 1 expected=4 chest=4 held=0
+STOP_SENT 293
+GROW 1 logs=10 expected=14
+STOP_AUDIT busy=false rounds=1 grown=1 expected=14 chest=4 held=0 planted=false ground=[]
+PASS workspace 17 rounds=1 grown=1 expected=14 chest=4 held=0 planted=false ground=[]
+FINISH 7/7
+PASS failures=0
+
+---
+> 帮我一直砍树
+  Lua · 原地砍树、收集、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 原地砍树、收集、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:AXE
+  确认完成 0 轮，累计存入 0 根原木。缺斧头，已停。
+> 没斧头就自己做
+  Lua · 根据实际配方制作木斧并检查背包
+  CRAFT_DONE
+  Lua · 原地砍树、收集、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:NEXT
+  Lua · 原地砍树、收集、补种，第 2 轮，可用 /ai stop 停止
+> 帮我一直砍树
+  Lua · 原地砍树、收集、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 原地砍树、收集、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:AXE
+  确认完成 0 轮，累计存入 0 根原木。缺斧头，已停。
+> 没斧头就自己做
+  缺少制作木斧的材料，树已保留。请准备木板、木棍及工作台后让我继续。
+> 帮我一直砍树
+  Lua · 原地砍树、收集、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 原地砍树、收集、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH
+> 以后这片林子就交给你了
+  你希望我只在这里守着，还是等树长大后砍掉、收齐原木放箱子，再原地补种？
+> 第二种
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH
+> 砍金合欢树，把原木放进箱子并种上树苗，等长大再砍，重复这个过程三轮
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 3 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 3 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:NEXT
+  Lua · 固定树位砍树、存箱、补种，第 2 轮，共 3 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:10:10:0:12:0
+  AP_ORCHARD:1:4:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 10，可见 0，寻路失败 12）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:2:10:14
+  AP_ORCHARD:2:14:NEXT
+  Lua · 固定树位砍树、存箱、补种，第 3 轮，共 3 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:7:7:0:1:0
+  AP_ORCHARD:2:14:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 7，可见 0，寻路失败 1）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:3:7:21
+  AP_ORCHARD:3:21:OK
+  确认完成 3 轮，累计存入 21 根原木。已完成，最后一株也已补种。
+> 砍金合欢树，把原木放进箱子并种上树苗，等长大再砍，重复这个过程三轮
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 3 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 3 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:1:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 1）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:NEXT
+  Lua · 固定树位砍树、存箱、补种，第 2 轮，共 3 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:1:4:SAP
+  确认完成 1 轮，累计存入 4 根原木。树苗不足，保留原树。
+> 一直循环砍金合欢树，把原木存进箱子并补种树苗
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 本地模型规划 · 固定树位砍树、存箱、补种，第 1 轮，可用 /ai stop 停止
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH

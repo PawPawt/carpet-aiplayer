@@ -1,0 +1,72 @@
+6ee18c5e60e6dd61127b250045dd3a09a30494b13a9206153a3be5362938d9df
+mods 5
+OWNER_ALLOW 8
+SEND quick 34 麦田里金黄的那批先入袋，空出来的地接着播小麦。接下来把散落的原木拾掇进箱，最后劳驾从储物箱给我递三块铁锭
+PASS quick 34 crop=0 wheat=1 ownerIron=3 stock=2 held=0 logs=6 ground=[]
+OWNER_ALLOW 8
+SEND quick 35 麦田里金黄的那批先入袋，空出来的地接着播小麦。接下来把散落的原木拾掇进箱，最后劳驾从储物箱给我递三块铁锭
+PASS quick 35 crop=0 wheat=1 ownerIron=0 stock=5 held=0 logs=0 ground=[]
+OWNER_ALLOW 8
+SEND quick 30 先把熟了的小麦收了补种，再从箱子里捎三块铁锭给我
+PASS quick 30 crop=0 wheat=1 ownerIron=3 stock=2 held=0 ground=[]
+OWNER_ALLOW 8
+SEND quick 31 先去箱子里拿三块铁锭给我，然后把小麦收了重新种上
+PASS quick 31 crop=0 wheat=1 ownerIron=3 stock=2 held=0 ground=[]
+OWNER_ALLOW 8
+SEND quick 32 先去箱子里拿三块铁锭给我，然后把小麦收了重新种上
+PASS quick 32 crop=7 wheat=0 ownerIron=0 stock=0 held=1 ground=[]
+OWNER_ALLOW 8
+SEND quick 33 先把熟了的小麦收了补种，再从箱子里捎三块铁锭给我
+PASS quick 33 crop=2 wheat=0 ownerIron=0 stock=5 held=0 ground=[]
+OWNER_ALLOW 8
+SEND quick 4 给我从箱子里捎三块铁锭过来
+PASS quick 4 ownerIron=3 chestIron=4 ground=[]
+OWNER_ALLOW 8
+SEND quick 9 给我从箱子里捎三块铁锭过来
+PASS quick 9 held=3 remaining=2 ground=[]
+FINISH 8/8
+PASS failures=0
+
+---
+> 麦田里金黄的那批先入袋，空出来的地接着播小麦。接下来把散落的原木拾掇进箱，最后劳驾从储物箱给我递三块铁锭
+  Lua · 本地模型规划 1/3 · 收成熟小麦并补种 → 只捡原木入箱 → 取3个铁锭交给玩家
+  AP_CROP:1:1
+  Lua · 本地模型规划 2/3 · 收成熟小麦并补种 → 只捡原木入箱 → 取3个铁锭交给玩家
+  AP_LOG:6:0:0:0
+  Lua · 本地模型规划 3/3 · 收成熟小麦并补种 → 只捡原木入箱 → 取3个铁锭交给玩家
+  AP_GIVE:3:3
+  收获 1 株，成功补种 1 株。本轮已存入 6 根原木。已交到你背包里，共 3 件。
+> 麦田里金黄的那批先入袋，空出来的地接着播小麦。接下来把散落的原木拾掇进箱，最后劳驾从储物箱给我递三块铁锭
+  Lua · 本地模型规划 1/3 · 收成熟小麦并补种 → 只捡原木入箱 → 取3个铁锭交给玩家
+  AP_CROP:1:1
+  Lua · 本地模型规划 2/3 · 收成熟小麦并补种 → 只捡原木入箱 → 取3个铁锭交给玩家
+  AP_LOG:0:0:0:0
+  收获 1 株，成功补种 1 株。没有找到可入箱的新原木。第2步没有完成，未执行后续步骤。
+> 先把熟了的小麦收了补种，再从箱子里捎三块铁锭给我
+  Lua · 本地模型规划 1/2 · 收成熟小麦并补种 → 取3个铁锭交给玩家
+  AP_CROP:1:1
+  Lua · 本地模型规划 2/2 · 收成熟小麦并补种 → 取3个铁锭交给玩家
+  AP_GIVE:3:3
+  收获 1 株，成功补种 1 株。已交到你背包里，共 3 件。
+> 先去箱子里拿三块铁锭给我，然后把小麦收了重新种上
+  Lua · 本地模型规划 1/2 · 取3个铁锭交给玩家 → 收成熟小麦并补种
+  AP_GIVE:3:3
+  Lua · 本地模型规划 2/2 · 取3个铁锭交给玩家 → 收成熟小麦并补种
+  AP_CROP:1:1
+  已交到你背包里，共 3 件。收获 1 株，成功补种 1 株。
+> 先去箱子里拿三块铁锭给我，然后把小麦收了重新种上
+  Lua · 本地模型规划 1/2 · 取3个铁锭交给玩家 → 收成熟小麦并补种
+  AP_SHORT:1:3
+  只取到 1 件，目标 3 件，暂存在背包。第1步没有完成，未执行后续步骤。
+> 先把熟了的小麦收了补种，再从箱子里捎三块铁锭给我
+  Lua · 本地模型规划 1/2 · 收成熟小麦并补种 → 取3个铁锭交给玩家
+  AP_CROP:0:0
+  收获 0 株，成功补种 0 株。第1步没有完成，未执行后续步骤。
+> 给我从箱子里捎三块铁锭过来
+  Lua · 本地模型规划 1/1 · 取3个铁锭交给玩家
+  AP_GIVE:3:3
+  已交到你背包里，共 3 件。
+> 给我从箱子里捎三块铁锭过来
+  Lua · 本地模型规划 1/1 · 取3个铁锭交给玩家
+  AP_GIVE:3:3
+  没有确认全部交到你背包，请检查空间和附近掉落物。

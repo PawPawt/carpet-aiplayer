@@ -26,7 +26,7 @@ for lib in meta['libraries']:
     jar=opt.mc/'libraries'/group.replace('.','/')/artifact/version/f'{artifact}-{version}.jar'
     if jar.is_file(): cp.append(jar)
 opt.output_dir.mkdir(parents=True,exist_ok=True)
-target=opt.output_dir/'carpet-aiplayer-1.20.4-3.2.1.jar'
+target=opt.output_dir/'carpet-aiplayer-1.20.4-3.2.2.jar'
 with tempfile.TemporaryDirectory(prefix='companion-') as d:
     tmp=Path(d)
     with zipfile.ZipFile(next((inst/'mods').glob('fabric-api-*.jar'))) as z:

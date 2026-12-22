@@ -1,0 +1,79 @@
+6ee18c5e60e6dd61127b250045dd3a09a30494b13a9206153a3be5362938d9df
+mods 5
+UI_OK 8 width=248 count=0
+UI_OK 9 width=248 count=0
+UI_OK 10 width=248 count=1
+UI_OK 11 width=248 count=1
+OWNER_ALLOW 8
+SEND workspace 5 把金合欢原木存进箱子
+PASS workspace 5 no box ground=[]
+OWNER_ALLOW 8
+SEND workspace 6 把金合欢原木存进箱子
+PASS workspace 6 deposited=3 ground=[]
+OWNER_ALLOW 8
+SEND workspace 8 帮我做一把石镐，捡地上的圆石，用箱子里的木棍，做好交给我
+PASS workspace 8 ownerPick=1 chestSticks=0 ground=[]
+OWNER_ALLOW 8
+SEND workspace 9 给我从箱子里捎三块铁锭过来
+PASS workspace 9 held=3 remaining=2 ground=[]
+OWNER_ALLOW 8
+SEND workspace 10 只捡地上的原木放进箱子，别砍树
+PASS workspace 10 logs=6 ground=[]
+OWNER_ALLOW 8
+SEND workspace 11 给我从箱子里捎三块铁锭过来
+PASS workspace 11 short=1 ground=[]
+OWNER_ALLOW 8
+SEND workspace 12 去坐标-5011671绕开墙。
+PASS workspace 12 at=class_2338{x=-57, y=116, z=71} ground=[]
+OWNER_ALLOW 8
+SEND workspace 7 只用 Lua 打印一下你当前的 X、Y、Z 坐标，不要移动。
+PASS workspace 7 at=class_2338{x=-57, y=116, z=71} ground=[]
+OWNER_ALLOW 8
+SEND workspace 13 寻找并收集足够的原木放入箱子
+PASS workspace 13 generic chestLogs=4 ground=[]
+OWNER_ALLOW 8
+SEND workspace 14 帮我做一把石镐、一个箱子和四根火把，木料和石料在附近箱子里，煤炭掉在地上，自己捡起来用，做好都交给我。别动钻石
+PASS workspace 14 pick=1 torch=4 chest=1 coalPicked=true diamonds=5 ground=[]
+FINISH 10/10
+PASS failures=0
+
+---
+> 把金合欢原木存进箱子
+  Lua · 本地模型规划 1/1 · 采木存箱
+  AP_NO_BOX
+  附近没有可读取的箱子或木桶，没改动物品。
+> 把金合欢原木存进箱子
+  Lua · 本地模型规划 1/1 · 采木存箱
+  AP_LOG:3:0:0:0
+  本轮已存入 3 根原木。
+> 帮我做一把石镐，捡地上的圆石，用箱子里的木棍，做好交给我
+  Lua · 查找储物箱，清点可用材料和工作台
+  Lua · 按配方备料、制作并交给玩家
+  DELIVERY_DONE
+  做好了，成品都交到你背包里了。
+> 给我从箱子里捎三块铁锭过来
+  Lua · 本地模型规划 1/1 · 取3个铁锭交给玩家
+  AP_GIVE:3:3
+  没有确认全部交到你背包，请检查空间和附近掉落物。
+> 只捡地上的原木放进箱子，别砍树
+  Lua · 只捡地面原木并核对存入量，不砍树
+  AP_LOG:6:0:0:0
+  本轮已存入 6 根原木。
+> 给我从箱子里捎三块铁锭过来
+  Lua · 本地模型规划 1/1 · 取3个铁锭交给玩家
+  AP_SHORT:1:3
+  只取到 1 件，目标 3 件，暂存在背包。
+> 去坐标-5011671绕开墙。
+  坐标没有分清，未移动。请分别说横坐标、高度、纵坐标，或用空格隔开三个数。
+> 只用 Lua 打印一下你当前的 X、Y、Z 坐标，不要移动。
+  Lua · 原地读取当前坐标
+  我当前的坐标是 X -56.5，Y 116，Z 71.5。
+> 寻找并收集足够的原木放入箱子
+  Lua · 核对原木、拾取并存箱
+  AP_LOG:4:0:0:0
+  本轮已存入 4 根原木。
+> 帮我做一把石镐、一个箱子和四根火把，木料和石料在附近箱子里，煤炭掉在地上，自己捡起来用，做好都交给我。别动钻石
+  Lua · 查找储物箱，清点可用材料和工作台
+  Lua · 按配方备料、制作并交给玩家
+  DELIVERY_DONE
+  做好了，成品都交到你背包里了。

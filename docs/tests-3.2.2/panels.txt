@@ -1,0 +1,190 @@
+6ee18c5e60e6dd61127b250045dd3a09a30494b13a9206153a3be5362938d9df
+mods 5
+OWNER_ALLOW 8
+SEND workspace 0 砍一棵金合欢树，把原木存进箱子，然后补种树苗
+PASS workspace 0 chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} sneak=false ground=[]
+OWNER_ALLOW 8
+SEND workspace 1 帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+PASS workspace 1 picked=true ownerTorches=4 ground=[]
+OWNER_ALLOW 8
+SEND workspace 2 田里熟透的小麦麻烦收一收，原地再播种
+PASS workspace 2 crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+OWNER_ALLOW 8
+SEND workspace 3 去坐标 -50 116 71，绕开墙
+PASS workspace 3 detour=2 dx=1 ground=[]
+OWNER_ALLOW 8
+SEND workspace 4 给我从箱子里捎三块铁锭过来
+PASS workspace 4 ownerIron=3 chestIron=4 ground=[]
+OWNER_ALLOW 8
+SEND quick 0 砍一棵金合欢树，把原木存进箱子，然后补种树苗
+PASS quick 0 chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} sneak=false ground=[]
+OWNER_ALLOW 8
+SEND quick 1 帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+PASS quick 1 picked=true ownerTorches=4 ground=[]
+OWNER_ALLOW 8
+SEND quick 2 田里熟透的小麦麻烦收一收，原地再播种
+PASS quick 2 crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+OWNER_ALLOW 8
+SEND quick 3 去坐标 -50 116 71，绕开墙
+PASS quick 3 detour=2 dx=1 ground=[]
+OWNER_ALLOW 8
+SEND quick 4 给我从箱子里捎三块铁锭过来
+PASS quick 4 ownerIron=3 chestIron=4 ground=[]
+OWNER_ALLOW 8
+SEND button 0 砍一棵金合欢树，把原木存进箱子，然后补种树苗
+PASS button 0 chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} sneak=false ground=[]
+OWNER_ALLOW 8
+SEND button 1 帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+PASS button 1 picked=true ownerTorches=4 ground=[]
+OWNER_ALLOW 8
+SEND button 2 田里熟透的小麦麻烦收一收，原地再播种
+PASS button 2 crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+OWNER_ALLOW 8
+SEND button 3 去坐标 -50 116 71，绕开墙
+PASS button 3 detour=2 dx=1 ground=[]
+OWNER_ALLOW 8
+SEND button 4 给我从箱子里捎三块铁锭过来
+PASS button 4 ownerIron=3 chestIron=4 ground=[]
+OWNER_ALLOW 8
+SEND quickbutton 0 砍一棵金合欢树，把原木存进箱子，然后补种树苗
+PASS quickbutton 0 chestLogs=4 held=0 sapling=Block{minecraft:acacia_sapling}[stage=0] upper=Block{minecraft:air} sneak=false ground=[]
+OWNER_ALLOW 8
+SEND quickbutton 1 帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+PASS quickbutton 1 picked=true ownerTorches=4 ground=[]
+OWNER_ALLOW 8
+SEND quickbutton 2 田里熟透的小麦麻烦收一收，原地再播种
+PASS quickbutton 2 crop=Block{minecraft:wheat}[age=0] other=Block{minecraft:wheat}[age=2] wheat=1 ground=[]
+OWNER_ALLOW 8
+SEND quickbutton 3 去坐标 -50 116 71，绕开墙
+PASS quickbutton 3 detour=2 dx=1 ground=[]
+OWNER_ALLOW 8
+SEND quickbutton 4 给我从箱子里捎三块铁锭过来
+PASS quickbutton 4 ownerIron=3 chestIron=4 ground=[]
+FINISH 20/20
+PASS failures=0
+
+---
+> 砍一棵金合欢树，把原木存进箱子，然后补种树苗
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 1 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 1 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:OK
+  确认完成 1 轮，累计存入 4 根原木。已完成，最后一株也已补种。
+> 帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+  Lua · 查找储物箱，清点可用材料和工作台
+  Lua · 按配方备料、制作并交给玩家
+  DELIVERY_DONE
+  做好了，成品都交到你背包里了。
+> 田里熟透的小麦麻烦收一收，原地再播种
+  Lua · 本地模型规划 1/1 · 收成熟小麦并补种
+  AP_CROP:1:1
+  收获 1 株，成功补种 1 株。
+> 去坐标 -50 116 71，绕开墙
+  Lua · 寻路并核对落脚位置
+  AP_ARRIVE
+  已绕行到目标附近并核对位置。
+> 给我从箱子里捎三块铁锭过来
+  Lua · 本地模型规划 1/1 · 取3个铁锭交给玩家
+  AP_GIVE:3:3
+  已交到你背包里，共 3 件。
+> 砍一棵金合欢树，把原木存进箱子，然后补种树苗
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 1 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 1 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:OK
+  确认完成 1 轮，累计存入 4 根原木。已完成，最后一株也已补种。
+> 帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+  Lua · 查找储物箱，清点可用材料和工作台
+  Lua · 按配方备料、制作并交给玩家
+  DELIVERY_DONE
+  做好了，成品都交到你背包里了。
+> 田里熟透的小麦麻烦收一收，原地再播种
+  Lua · 本地模型规划 1/1 · 收成熟小麦并补种
+  AP_CROP:1:1
+  收获 1 株，成功补种 1 株。
+> 去坐标 -50 116 71，绕开墙
+  Lua · 寻路并核对落脚位置
+  AP_ARRIVE
+  已绕行到目标附近并核对位置。
+> 给我从箱子里捎三块铁锭过来
+  Lua · 本地模型规划 1/1 · 取3个铁锭交给玩家
+  AP_GIVE:3:3
+  已交到你背包里，共 3 件。
+> 砍一棵金合欢树，把原木存进箱子，然后补种树苗
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 1 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 1 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:OK
+  确认完成 1 轮，累计存入 4 根原木。已完成，最后一株也已补种。
+> 帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+  Lua · 查找储物箱，清点可用材料和工作台
+  Lua · 按配方备料、制作并交给玩家
+  DELIVERY_DONE
+  做好了，成品都交到你背包里了。
+> 田里熟透的小麦麻烦收一收，原地再播种
+  Lua · 本地模型规划 1/1 · 收成熟小麦并补种
+  AP_CROP:1:1
+  收获 1 株，成功补种 1 株。
+> 去坐标 -50 116 71，绕开墙
+  Lua · 寻路并核对落脚位置
+  AP_ARRIVE
+  已绕行到目标附近并核对位置。
+> 给我从箱子里捎三块铁锭过来
+  Lua · 本地模型规划 1/1 · 取3个铁锭交给玩家
+  AP_GIVE:3:3
+  已交到你背包里，共 3 件。
+> 砍一棵金合欢树，把原木存进箱子，然后补种树苗
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 1 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 1 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:1:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 1）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:OK
+  确认完成 1 轮，累计存入 4 根原木。已完成，最后一株也已补种。
+> 帮我做四根火把，煤炭掉在地上，自己捡起来用，做好交给我
+  Lua · 查找储物箱，清点可用材料和工作台
+  Lua · 按配方备料、制作并交给玩家
+  DELIVERY_DONE
+  做好了，成品都交到你背包里了。
+> 田里熟透的小麦麻烦收一收，原地再播种
+  Lua · 本地模型规划 1/1 · 收成熟小麦并补种
+  AP_CROP:1:1
+  收获 1 株，成功补种 1 株。
+> 去坐标 -50 116 71，绕开墙
+  Lua · 寻路并核对落脚位置
+  AP_ARRIVE
+  已绕行到目标附近并核对位置。
+> 给我从箱子里捎三块铁锭过来
+  Lua · 本地模型规划 1/1 · 取3个铁锭交给玩家
+  AP_GIVE:3:3
+  已交到你背包里，共 3 件。

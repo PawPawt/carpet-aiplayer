@@ -39,7 +39,7 @@ public final class AgentBridge {
         if(!Conversations.instance().say(target,text))Companion.info("伙伴当前没有接收任务，请在伙伴面板检查控制权。");
         return true;
     }
-    static void stop(){var target=SelectedCompanion.resolveTarget();if(target!=null){LocalTasks.end(Conversations.instance().soloOf(target));Handoff.cancel(Conversations.instance().soloOf(target));Conversations.instance().abort(target);}}
+    static void stop(){var target=SelectedCompanion.resolveTarget();if(target!=null){SkillPlan.cancel(Conversations.instance().soloOf(target));ForestPlan.forget(Conversations.instance().soloOf(target));LocalTasks.end(Conversations.instance().soloOf(target));Handoff.cancel(Conversations.instance().soloOf(target));Conversations.instance().abort(target);}}
     public static LlmEndpoint endpoint(){
         var e=LlmEndpoint.unresolved("");
         return new LlmEndpoint("carpet-"+AiModels.route,"",Map.of(),"","",
@@ -182,10 +182,12 @@ public final class AgentBridge {
                 for(int attempt=0;attempt<2&&turn==null;attempt++){
                     if(epoch!=revision||cancel.isCancelled())throw new InterruptedException();
                     String raw=cloud?Codex.generate(input,dedicated,system,true):LocalModel.run(system,input,compact?1300:850);
-                    if(raw.isBlank())throw new IllegalStateException("模型没有返回内容");
+                    if(raw.isBlank()){if(compact||cloud)throw new IllegalStateException("模型没有返回内容");continue;}
                     try{turn=parse(raw,req);break;}
                     catch(RuntimeException ex){system+="\n上次生成的操作无效。核对 JSON、参数和 Lua 接口，按提示修正。"+clip(ex.getMessage(),250);}
                 }
+                if(turn==null&&!cloud&&!compact)
+                    turn=DeliveryPlan.reply("本地模型没能把这句话转成有效操作，这一步没有执行。请说明要处理的东西和目标，或把任务分两句说。");
                 if(turn==null)throw new IllegalStateException("模型未返回有效的任务或答复，未执行。");
                 if(epoch!=revision)throw new InterruptedException();
                 if(cancel.isCancelled())return;

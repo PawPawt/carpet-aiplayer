@@ -1,0 +1,35 @@
+6ee18c5e60e6dd61127b250045dd3a09a30494b13a9206153a3be5362938d9df
+mods 5
+OWNER_ALLOW 8
+SEND quick 36 砍金合欢树，把原木存箱后重新种上，重复两轮
+REMOVE_DROP tracked=1 after_first_pickup
+SECOND_TRUNK 4
+PASS quick 36 removed=1 chest=8 planted=true ground=[]
+FINISH 1/1
+PASS failures=0
+
+---
+> 砍金合欢树，把原木存箱后重新种上，重复两轮
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 2 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ORCHARD:0:0:PIN
+  Lua · 固定树位砍树、存箱、补种，第 1 轮，共 2 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:5:4:0:1:0
+  AP_ORCHARD:0:0:REVIEW
+  Lua · 本地模型决策 · 再搜捡一次（已捡 4，可见 0，寻路失败 1）
+  SEARCH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_MISSING:5:4
+  AP_ROUND:1:4:4
+  AP_ORCHARD:1:4:NEXT
+  Lua · 固定树位砍树、存箱、补种，第 2 轮，共 2 轮
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_REVIEW:0:4:4:0:0:0
+  AP_ORCHARD:1:4:REVIEW
+  Lua · 本地模型决策 · 按实收补种并推进任务（已捡 4，可见 0，寻路失败 0）
+  FINISH
+  AP_PIN:acacia:-54:116:70:-53:116:73
+  AP_ROUND:2:4:8
+  AP_ORCHARD:2:8:OK
+  确认完成 2 轮，累计存入 8 根原木。已完成，最后一株也已补种。

@@ -154,7 +154,7 @@ public final class Companion implements ClientModInitializer {
         voicePlan=null;handle("confirm","");
     }
     static void voiceAsk(String t,boolean confirmed){
-        voiceTurn=true;approved=confirmed;
+        voiceTurn=true;approved=confirmed||OwnerPermissions.voice();
         try{handle("ask",t);}finally{voiceTurn=false;approved=false;}
     }
     private static boolean defer(String raw){
@@ -164,8 +164,8 @@ public final class Companion implements ClientModInitializer {
     static boolean requestBusy(){return active!=null;}
     static int handle(String verb,String input){
         // Keep the question-only commands for ordinary scene and cache queries.
-        if((verb.equals("here")||verb.equals("refresh"))&&input.matches("^(?:请|帮我|请帮我)?(?:砍|伐木|把|收割|收获|补种|捡起|从箱|取出|去坐标|做|制作|合成).*(?:原木|小麦|收割|补种|捡起|取出|存进|交给我|绕开墙).*")
-                &&!input.matches(".*(?:怎么|如何|别|不要|禁止|可不可以|不许|为什么|吗|[?？]).*")
+        if((verb.equals("here")||verb.equals("refresh"))&&!input.isBlank()
+                &&!input.matches(".*(?:怎么|如何|可不可以|为什么|吗|什么|哪里|哪儿|多少|怎么回事|能否|是否|有没有|[?？]).*")
                 &&AgentBridge.dispatch(input.strip(),voiceTurn&&!approved))return 1;
         if(verb.equals("ask")&&!input.isBlank()&&AgentBridge.dispatch(input.strip(),voiceTurn&&!approved))return 1;
         if(verb.equals("stop"))AgentBridge.stop();
